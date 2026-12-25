@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})();</script>
+<title>Verine Tirta Hayatma · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #29100c;
+    --cream-deep: #3a1b17;
+    --sand: #4a2a24;
+    --ink: #e5e3da;
+    --ink-soft: #c4beae;
+    --terracotta: #bfb065;
+    --terracotta-soft: #53461c;
+    --rose: #7a2c33;
+    --rose-soft: #3d1519;
+    --sage: #a9c0cb;
+    --sage-deep: #a9c0cb;
+    --sage-soft: #1d2b31;
+    --mustard: #bfb065;
+    --mustard-soft: #433a17;
+    --dusty-blue: #a9c0cb;
+    --lavender: #a39d8c;
+    --plum: #5a1d22;
+    --card: #33150f;
+    --edge: #6b3f38;
+    --radius: 22px;
+    --nav-bg: rgba(41,16,12,0.92);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --cream: #e5e3da;
+    --cream-deep: #d8d5c8;
+    --sand: #cfcabb;
+    --ink: #29100c;
+    --ink-soft: #5c4a43;
+    --terracotta: #6b5d18;
+    --terracotta-soft: #bfb065;
+    --rose: #b9737b;
+    --rose-soft: #ecd3d2;
+    --sage: #5f8798;
+    --sage-deep: #3f6475;
+    --sage-soft: #d3e0e7;
+    --mustard: #bfb065;
+    --mustard-soft: #ebe3b5;
+    --lavender: #8a8470;
+    --plum: #5a1d22;
+    --card: #f2f0e8;
+    --edge: #b3ad9a;
+    --nav-bg: rgba(229,227,218,0.92);
+    color-scheme: light;
+  }
+  :root[data-theme="light"] .role-section.r2 .kicker{ color: #6b5d18; }
+  :root[data-theme="light"] .role-section.r3 .kicker{ color: #7a2c33; }
+  :root[data-theme="light"] .role-section.r4 .kicker{ color: #53461c; }
+  :root[data-theme="light"] .squig-divider{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='20' viewBox='0 0 60 20'%3E%3Cpath d='M0 10 Q 15 -2 30 10 T 60 10' fill='none' stroke='%23cfcabb' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+  /* THEME SWITCH */
+  .nav-right{ display:flex; align-items:center; gap: 14px; flex-wrap:wrap; }
+  .theme-switch{ display:inline-flex; border:2px solid var(--edge); border-radius:999px; padding:3px; background: var(--card); }
+  .theme-switch button{ font: inherit; font-weight:700; font-size:0.95rem; color: var(--ink-soft); background: transparent; border:0; border-radius:999px; padding: 6px 14px; cursor:pointer; }
+  .theme-switch button[aria-pressed="true"]{ background: var(--ink); color: var(--cream); }
+  .theme-switch button:focus-visible{ outline: 2px solid var(--mustard); outline-offset: 2px; }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--cream); color: var(--ink);
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    font-size: 17px; line-height: 1.65;
+  }
+  h1,h2,h3,h4{ font-family:'Fraunces', Georgia, serif; color: var(--ink); margin:0; line-height:1.1; font-weight:600; }
+  h1 em, h2 em, h3 em{ font-style: italic; color: var(--terracotta); font-weight:500; }
+  p{ margin: 0 0 1em 0; }
+  a{ color: inherit; text-decoration: none; }
+  .wrap{ max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .hand{ font-family:'Reenie Beanie', cursive; font-weight:600; font-size:1.4rem; line-height:1.1; }
+
+  /* NAV */
+  nav{ position: sticky; top:0; background: var(--nav-bg); backdrop-filter: blur(8px); border-bottom: 2px dashed var(--sand); z-index: 20; }
+  nav .wrap{ display:flex; justify-content:space-between; align-items:center; padding: 14px 32px; gap:16px; flex-wrap:wrap; }
+  .nav-name{ font-family:'Fraunces', serif; font-style: italic; font-weight:600; font-size: 1.3rem; }
+  .nav-links{ display:flex; gap: 6px; flex-wrap:wrap; }
+  .nav-links a{ font-weight: 600; font-size: 1rem; padding: 7px 16px; border-radius: 999px; color: var(--ink-soft); }
+  .nav-links a:hover{ background: var(--mustard-soft); color: var(--ink); }
+
+  /* HERO */
+  .hero{ padding: 70px 0 60px; position: relative; overflow-x:clip; }
+  .hero-inner{ display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items:center; }
+  @media (max-width: 860px){ .hero-inner{ grid-template-columns: 1fr; gap: 40px; } .photo-col{ order:-1; } }
+  .issue{ display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:0.95rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--terracotta); margin-bottom:20px; }
+  .issue::before{ content:""; width:36px; height:2px; background: var(--terracotta); }
+  .hero h1{ font-size: clamp(2.6rem, 6.2vw, 4.6rem); letter-spacing:-0.02em; }
+  .squiggle-word{ position:relative; display:inline-block; }
+  .squiggle-word svg{ position:absolute; left:0; bottom:-14px; width:100%; height:16px; }
+  .role{ margin-top: 26px; font-weight:700; font-size:1.05rem; color: var(--sage-deep); }
+  .bio{ margin-top: 14px; font-size:1.12rem; color: var(--ink-soft); max-width: 56ch; }
+  .offclock{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top: 6px; }
+  .offclock .hand{ color: var(--terracotta); margin-right:4px; }
+  .sticker{ font-weight:700; font-size:0.95rem; padding:6px 14px; border-radius:999px; border:2px solid var(--ink); }
+  .sticker.s1{ background: var(--rose-soft); transform: rotate(-3deg); }
+  .sticker.s2{ background: var(--mustard-soft); transform: rotate(2deg); }
+  .sticker.s3{ background: var(--sage-soft); transform: rotate(-1.5deg); }
+  .contact-row{ display:flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .contact-pill{
+    background: var(--ink); color: var(--cream); padding: 12px 22px; border-radius: 999px;
+    font-size: 1rem; font-weight:700; display:inline-flex; align-items:center; gap:8px;
+    border:2px solid var(--ink); transition: transform .15s ease, background .15s ease;
+  }
+  .contact-pill:hover{ transform: translateY(-3px) rotate(-1deg); background: var(--terracotta); border-color: var(--terracotta); }
+  .contact-pill.alt{ background: transparent; color: var(--ink); }
+  .contact-pill.alt:hover{ background: var(--mustard-soft); border-color: var(--ink); color: var(--ink); }
+
+  .photo-col{ position:relative; display:flex; justify-content:center; padding: 20px 0; }
+  .photo-blob{ position:absolute; width: 88%; aspect-ratio: 1; border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; background: var(--rose); top: 4%; left: 4%; }
+  .photo-sun{ position:absolute; width: 120px; height:120px; border-radius:50%; background: var(--mustard); right: 2%; top: -2%; border:2px solid var(--cream); }
+  .photo-dots{ position:absolute; left:-4%; bottom: 6%; width: 110px; height: 110px; background-image: radial-gradient(var(--sage-deep) 3px, transparent 3.5px); background-size: 18px 18px; }
+  .arch{
+    position:relative; width: min(340px, 78%); aspect-ratio: 3/4; border-radius: 999px 999px 24px 24px;
+    overflow:hidden; border:3px solid var(--ink); background: var(--cream-deep);
+    box-shadow: 10px 10px 0 var(--terracotta-soft);
+  }
+  .arch img{ width:100%; height:100%; object-fit: cover; object-position: 50% 20%; display:block; }
+  .photo-tag{ position:absolute; left: 0; bottom: 8%; background: var(--cream); border:2px solid var(--ink); padding: 8px 16px; border-radius: 14px; transform: rotate(-4deg); box-shadow: 4px 4px 0 var(--terracotta-soft); z-index:2; }
+
+  /* TICKER */
+  .ticker-wrap{ overflow:hidden; padding: 14px 0 6px; }
+  .ticker{ background: var(--plum); color: #e5e3da; transform: rotate(-1.2deg); margin: 10px -20px 0; overflow:hidden; border-top:2px solid var(--edge); border-bottom:2px solid var(--edge); }
+  .ticker-track{ display:flex; gap: 40px; padding: 14px 0; width:max-content; animation: slide 28s linear infinite; }
+  .ticker span{ font-family:'Fraunces', serif; font-style: italic; font-size: 1.35rem; white-space:nowrap; }
+  .ticker span b{ color: var(--mustard); font-style: normal; margin-right: 40px; }
+  @keyframes slide{ to{ transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .ticker-track{ animation: none; } }
+
+  /* SECTIONS */
+  section{ padding: 84px 0 40px; }
+  .kicker{ display:inline-block; font-weight:700; font-size:0.95rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--sage-deep); margin-bottom: 12px; }
+  .section-head{ max-width: 62ch; margin-bottom: 44px; }
+  .section-head h2{ font-size: clamp(2rem, 4.4vw, 3.1rem); letter-spacing:-0.015em; }
+  .section-head p{ color: var(--ink-soft); margin-top: 14px; font-size: 1.1rem; }
+  .squig-divider{ height: 20px; margin: 30px auto 0; max-width:1056px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='20' viewBox='0 0 60 20'%3E%3Cpath d='M0 10 Q 15 -2 30 10 T 60 10' fill='none' stroke='%234a2a24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center; }
+
+
+  /* ROLE PICKER + SECTIONS */
+  html{ scroll-padding-top: 76px; }
+  .picker{ padding-bottom: 20px; }
+  .role-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 1000px){ .role-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .role-grid{ grid-template-columns: 1fr; } }
+  .role-card{ position:relative; overflow:hidden; display:flex; flex-direction:column; min-height: 260px; padding: 24px; border-radius: var(--radius); border:2px solid var(--edge); color: #e5e3da; transition: transform .2s ease, border-color .2s ease; }
+  .role-card::after{ content:""; position:absolute; width:150px; height:150px; border-radius:50%; right:-40px; top:-50px; background: rgba(229,227,218,0.14); }
+  .role-card:hover{ transform: translateY(-6px) rotate(-0.6deg); border-color: var(--ink); }
+  .role-card.r1{ background:#3f5a66; } .role-card.r2{ background:#bfb065; color: #29100c; } .role-card.r3{ background:#7a2c33; } .role-card.r4{ background:#53461c; }
+  .role-card.r2::after{ background: rgba(41,16,12,0.12); }
+  .role-count{ font-family:'Reenie Beanie', cursive; font-weight:600; font-size:1.4rem; position:relative; }
+  .role-name{ font-family:'Fraunces', serif; font-weight:700; font-size:1.9rem; line-height:1.05; margin-top: 10px; position:relative; }
+  .role-blurb{ margin-top: 12px; font-size:1.02rem; opacity:.92; position:relative; flex:1; }
+  .role-go{ margin-top: 18px; font-weight:700; font-size:1rem; position:relative; }
+  .project-grid.cols3{ grid-template-columns: repeat(3, 1fr); gap: 36px 26px; }
+  @media (max-width: 1000px){ .project-grid.cols3{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 800px){ .project-grid.cols3{ grid-template-columns: 1fr; } }
+  .project-grid.cols3 .project-thumb{ height: 170px; }
+  .project-grid.cols3 .thumb-title{ font-size: 1.5rem; }
+  .project-grid.cols3 .project-thumb::after{ width: 80px; height: 120px; right: 36px; }
+  .project-grid.cols3 .project-body{ padding: 22px 22px 26px; }
+  .role-section{ padding: 70px 0 10px; }
+  .role-section .section-head{ margin-bottom: 36px; }
+  .role-tools{ display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top: 18px; }
+  .role-tools .hand{ color: var(--terracotta); margin-right: 4px; }
+  .role-tools .skill-pill{ background: var(--card); }
+  .role-section .kicker{ padding: 4px 14px; border-radius:999px; border:1.5px solid currentColor; }
+  .role-section.r2 .kicker{ color: var(--mustard); }
+  .role-section.r3 .kicker{ color: #e0a0a6; }
+  .role-section.r4 .kicker{ color: var(--lavender); }
+
+  /* PROJECT CARDS */
+  .project-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 40px 34px; }
+  @media (max-width: 800px){ .project-grid{ grid-template-columns: 1fr; } }
+  .project-card{
+    background: var(--card); border: 2px solid var(--edge); border-radius: var(--radius);
+    overflow: hidden; display:flex; flex-direction:column; box-shadow: 7px 7px 0 var(--sand);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .project-card:nth-child(odd){ transform: rotate(-0.6deg); }
+  .project-card:nth-child(even){ transform: rotate(0.6deg); }
+  .project-card:hover{ transform: rotate(0deg) translateY(-6px); box-shadow: 11px 11px 0 var(--terracotta-soft); }
+  @media (prefers-reduced-motion: reduce){ .project-card, .project-card:hover{ transform:none; } }
+
+  .project-thumb{
+    --a: var(--terracotta); --b: var(--mustard); --c: var(--rose-soft);
+    height: 190px; background: var(--a); position:relative; overflow:hidden;
+    border-bottom: 2px solid var(--edge);
+    display:flex; align-items:flex-end; padding: 18px 22px;
+  }
+  .project-thumb::before{ content:""; position:absolute; width: 170px; height:170px; border-radius:50%; background: var(--b); right:-30px; top:-40px; border:2px solid var(--cream); }
+  .project-thumb::after{ content:""; position:absolute; width: 120px; height:140px; border-radius: 999px 999px 0 0; background: var(--c); right: 110px; bottom:-30px; border:2px solid var(--cream); }
+  .thumb-no{ position:absolute; top:16px; left:20px; font-family:'Reenie Beanie', cursive; font-weight:600; font-size:1.5rem; color: var(--ink); z-index:2; background: var(--cream); padding: 0 12px; border-radius: 999px; border:2px solid var(--ink); }
+  .thumb-title{ position:relative; z-index:2; font-family:'Fraunces', serif; font-weight:700; font-size: 1.7rem; line-height:1.05; color: #e5e3da; max-width: 11ch; text-shadow: 0 1px 12px rgba(41,16,12,0.6); }
+  .t1{ --a:#7a2c33; --b:#bfb065; --c:#a9c0cb; }
+  .t2{ --a:#3f5a66; --b:#e5e3da; --c:#bfb065; }
+  .t3{ --a:#53461c; --b:#a9c0cb; --c:#5a1d22; }
+  .t4{ --a:#5a1d22; --b:#bfb065; --c:#a9c0cb; }
+  .t5{ --a:#6b5a22; --b:#a9c0cb; --c:#7a2c33; }
+  .t6{ --a:#4f6f7f; --b:#bfb065; --c:#5a1d22; }
+  .t7{ --a:#46401a; --b:#e5e3da; --c:#7a2c33; }
+  .t8{ --a:#6a2a30; --b:#a9c0cb; --c:#bfb065; }
+  .t9{ --a:#2f4852; --b:#bfb065; --c:#7a2c33; }
+
+  .project-body{ padding: 24px 26px 28px; display:flex; flex-direction:column; flex:1; }
+  .project-tags{ display:flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tag{ background: var(--cream-deep); color: var(--ink); font-size: 0.9rem; font-weight:600; padding: 4px 13px; border-radius: 999px; border:1.5px solid var(--sand); }
+  .project-body h3{ font-size: 1.45rem; margin-bottom: 10px; letter-spacing:-0.01em; }
+  .project-body p{ color: var(--ink-soft); font-size: 1.02rem; flex:1; }
+  .btn{
+    display:inline-flex; align-items:center; gap: 10px;
+    background: var(--terracotta); color: var(--cream); font-weight: 700; font-size: 1rem;
+    padding: 12px 22px; border-radius: 999px; margin-top: 10px; width: fit-content;
+    border: 2px solid var(--ink); transition: gap .15s ease, background .15s ease;
+  }
+  .btn:hover{ gap: 16px; background: var(--ink); }
+
+  /* SKILLS */
+  .skills-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  @media (max-width: 900px){ .skills-grid{ grid-template-columns: 1fr; } }
+  .skill-card{ border:2px solid var(--edge); border-radius: var(--radius); padding:28px; position:relative; }
+  .skill-card:nth-child(1){ background: var(--mustard-soft); border-color: var(--mustard); }
+  .skill-card:nth-child(2){ background: var(--rose-soft); border-color: var(--rose); }
+  .skill-card:nth-child(3){ background: var(--sage-soft); border-color: var(--sage); }
+  .skill-card:nth-child(4){ background: #3a2a24; border-color: var(--lavender); }
+  .skill-card h4{ font-size:1.4rem; margin-bottom:6px; }
+  .skill-card .skill-note{ color: var(--ink-soft); font-size:1rem; margin-bottom:16px; }
+  .skill-pills{ display:flex; flex-wrap:wrap; gap:9px; margin-top: 14px; }
+  .skill-note + .skill-pills{ margin-top: 0; }
+  .skill-pill{ background: var(--cream); color: var(--ink); font-size:0.95rem; font-weight:600; padding:6px 15px; border-radius:999px; border:1.5px solid var(--edge); }
+
+  .cert-head{ margin-top: 60px; margin-bottom: 22px; }
+  .cert-head h3{ font-size: 1.8rem; }
+  .cert-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  @media (max-width: 800px){ .cert-grid{ grid-template-columns: 1fr; } }
+  .cert-card{
+    position:relative; background: var(--card); border:2px dashed var(--edge); border-radius: 18px;
+    padding: 22px 26px 22px 32px;
+  }
+  .cert-card::before, .cert-card::after{ content:""; position:absolute; left:-13px; width: 24px; height:24px; border-radius:50%; background: var(--cream); border:2px dashed var(--edge); }
+  .cert-card::before{ top: 18px; }
+  .cert-card::after{ bottom: 18px; }
+  .cert-card h4{ font-size:1.15rem; margin-bottom:6px; padding-right: 88px; }
+  .cert-card .meta{ color: var(--terracotta); font-weight:700; font-size:0.95rem; padding-right: 88px; }
+  .cert-card .desc{ color: var(--ink-soft); font-size:1rem; margin-top:10px; margin-bottom:0; }
+  .stamp{ position:absolute; top: 16px; right: 18px; width: 72px; height:72px; border-radius:50%; border:2px solid var(--sage-deep); color: var(--sage-deep); display:flex; align-items:center; justify-content:center; text-align:center; font-weight:700; font-size:0.85rem; line-height:1.15; transform: rotate(10deg); }
+
+  .to-top{ display:flex; justify-content:flex-end; margin-top: 36px; }
+  .to-top a{ display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:1rem; padding:10px 20px; border-radius:999px; border:2px solid var(--edge); color: var(--ink-soft); transition: background .15s ease, color .15s ease, transform .15s ease; }
+  .to-top a:hover{ background: var(--mustard); border-color: var(--mustard); color: var(--cream); transform: translateY(-3px); }
+
+  /* FOOTER */
+  footer{ background: var(--plum); color: #e5e3da; margin-top: 90px; padding: 80px 0 48px; position:relative; }
+  footer::before{ content:""; position:absolute; left:0; right:0; top:-22px; height:24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24' viewBox='0 0 60 24'%3E%3Cpath d='M0 24 Q 15 0 30 24 T 60 24 V 24 H 0 Z' fill='%235a1d22'/%3E%3C/svg%3E") repeat-x; }
+  footer h2{ color: #e5e3da; font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing:-0.02em; max-width: 14ch; }
+  footer h2 em{ color: var(--mustard); }
+  footer p{ color: #e3d3bc; max-width: 48ch; margin-top: 18px; font-size: 1.1rem; }
+  footer .contact-pill{ background: #e5e3da; color: #29100c; border-color: #e5e3da; }
+  footer .contact-pill:hover{ background: var(--mustard); border-color: var(--mustard); color: #29100c; }
+  .fine{ margin-top: 56px; padding-top: 22px; border-top: 1.5px dashed rgba(247,239,226,0.3); font-size: 0.95rem; color: #cdbba0; display:flex; justify-content:space-between; flex-wrap:wrap; gap: 10px; }
+
+  /* ============ SCRAPBOOK ============ */
+  :root{ --paper:#efece2; --paper-ink:#29100c; --paper-soft:#5c4a43; --mono:'Courier Prime','Courier New',monospace; --hand:'Reenie Beanie', cursive; }
+  :root[data-theme="light"]{ --paper:#f4f1e8; }
+  body::after{ content:""; position:fixed; inset:0; pointer-events:none; z-index:60; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.07; }
+  :root[data-theme="light"] body::after{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.06; }
+  .nav-name{ font-family: var(--hand); font-style:normal; font-weight:700; font-size:1.9rem; }
+  .issue{ font-family: var(--mono); font-weight:700; }
+  .scrap-hero{ text-align:center; padding: 50px 0 40px; }
+  .scrap-hero .issue{ justify-content:center; margin-bottom: 26px; }
+  .filmstrip{ position:relative; max-width: 780px; margin: 0 auto; background:#6e2229; padding: 38px 24px; display:grid; grid-template-columns: repeat(4,1fr); gap: 14px; transform: rotate(-1deg); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+  .filmstrip::before, .filmstrip::after{ content:""; position:absolute; left:12px; right:12px; height:12px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Crect x='5' y='0' width='15' height='12' rx='3' fill='%23e5e3da'/%3E%3C/svg%3E"); background-repeat:repeat-x; background-position:center; }
+  .filmstrip::before{ top:13px; } .filmstrip::after{ bottom:13px; }
+  .film-frame{ background:#f1eee5; border-radius:8px; padding:6px; aspect-ratio: 3/4; }
+  .film-frame .pic{ width:100%; height:100%; overflow:hidden; border-radius:4px; background:#222; }
+  .film-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .p1{ filter: grayscale(1) contrast(1.1); object-position: 57% 50%; }
+  .p2{ filter: grayscale(1) contrast(1.15); transform: scale(2.1); transform-origin: 57% 62%; object-position: 57% 50%; }
+  .p3{ object-position: 57% 50%; }
+  .p4{ filter: sepia(.75) contrast(1.05) saturate(1.2); transform: scale(1.5); transform-origin: 57% 60%; object-position: 57% 50%; }
+  .sticky-note{ position:absolute; right:-22px; bottom:-34px; background:#e6d98c; color:#29100c; font-family: var(--hand); font-weight:700; font-size:1.55rem; line-height:1.05; padding: 16px 18px 14px; max-width: 150px; text-align:left; transform: rotate(5deg); box-shadow: 4px 8px 16px rgba(0,0,0,.35); z-index:3; }
+  .name-banner{ position:relative; width:fit-content; max-width:92%; margin: 58px auto 0; filter: drop-shadow(0 8px 10px rgba(0,0,0,.3)); transform: rotate(-1.5deg); }
+  .name-banner h1{ background:#7a2c33; clip-path:polygon(1% 0, 99% 0, 100% 18%, 98.8% 35%, 100% 52%, 98.8% 70%, 100% 86%, 99% 100%, 1% 100%, 0 86%, 1.2% 70%, 0 52%, 1.2% 35%, 0 18%); color:#f1eee5; font-family: var(--hand); font-weight:700; font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing:.02em; text-transform: lowercase; padding: 10px 64px 14px; line-height:1.1; }
+  .scroll-hint{ display:flex; justify-content:center; align-items:center; gap:16px; margin-top: 22px; color: var(--ink-soft); font-family: var(--mono); font-size:1rem; }
+  .scroll-hint .arrow:last-child{ transform: scaleX(-1); }
+  .note, .skill-card, .cert-card, .project-card, .role-card{ --pi: var(--paper-ink); }
+  .about-note{ position:relative; max-width: 800px; margin: 54px auto 0; background: var(--paper); color: var(--paper-ink); text-align:left; padding: 50px 42px 38px; transform: rotate(.5deg); box-shadow: 0 14px 30px rgba(0,0,0,.3); }
+  .about-note::before{ content:""; position:absolute; top:16px; left:24px; right:24px; height:14px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='14' viewBox='0 0 30 14'%3E%3Crect x='7' y='0' width='16' height='14' rx='3' fill='%235a1d22'/%3E%3C/svg%3E"); background-repeat:repeat-x; }
+  .about-note .role{ color:#3f6475; font-family: var(--mono); font-weight:700; margin:0; }
+  .about-note .bio{ color: var(--paper-soft); }
+  .about-note .offclock .hand{ color:#7a2c33; }
+  .about-note .sticker{ color:#29100c; border-color:#29100c; }
+  .about-note .sticker.s1{ background:#ecd3d2; } .about-note .sticker.s2{ background:#ebe3b5; } .about-note .sticker.s3{ background:#d3e0e7; }
+  .about-note .contact-pill{ background:#29100c; color:#efece2; border-color:#29100c; }
+  .about-note .contact-pill.alt{ background:transparent; color:#29100c; }
+  .about-note .contact-pill:hover{ background:#7a2c33; border-color:#7a2c33; color:#efece2; }
+  .about-note .contact-pill.alt:hover{ background:#ebe3b5; border-color:#29100c; color:#29100c; }
+
+  /* picker band like a table of contents */
+  .picker{ background:#5a1d22; color:#e5e3da; margin-top: 70px; padding: 96px 0 90px; clip-path:polygon(0.0% 9px, 4.2% 2px, 8.3% 11px, 12.5% 4px, 16.7% 10px, 20.8% 1px, 25.0% 8px, 29.2% 5px, 33.3% 12px, 37.5% 3px, 41.7% 9px, 45.8% 6px, 50.0% 11px, 54.2% 2px, 58.3% 7px, 62.5% 10px, 66.7% 3px, 70.8% 9px, 75.0% 5px, 79.2% 11px, 83.3% 2px, 87.5% 8px, 91.7% 4px, 95.8% 10px, 100.0% 1px, 100.0% calc(100% - 8px), 95.8% calc(100% - 3px), 91.7% calc(100% - 10px), 87.5% calc(100% - 5px), 83.3% calc(100% - 2px), 79.2% calc(100% - 9px), 75.0% calc(100% - 4px), 70.8% calc(100% - 11px), 66.7% calc(100% - 6px), 62.5% calc(100% - 1px), 58.3% calc(100% - 10px), 54.2% calc(100% - 3px), 50.0% calc(100% - 8px), 45.8% calc(100% - 5px), 41.7% calc(100% - 12px), 37.5% calc(100% - 2px), 33.3% calc(100% - 9px), 29.2% calc(100% - 4px), 25.0% calc(100% - 7px), 20.8% calc(100% - 11px), 16.7% calc(100% - 3px), 12.5% calc(100% - 8px), 8.3% calc(100% - 5px), 4.2% calc(100% - 10px), 0.0% calc(100% - 2px)); }
+  .picker .kicker{ color:#a9c0cb; font-family: var(--mono); }
+  .picker .section-head h2{ color:#e5e3da; font-family: var(--hand); font-weight:700; font-size: clamp(2.8rem, 6.5vw, 4.4rem); letter-spacing:0; line-height:1; }
+  .picker .section-head h2 em{ color:#bfb065; font-weight:700; }
+  .picker .section-head p{ color:#e3d3bc; font-family: var(--mono); font-size:1.02rem; }
+  .role-card{ overflow:visible; background: var(--paper) !important; color: var(--paper-ink) !important; border:0; border-radius:6px; padding: 38px 24px 30px; box-shadow: 0 12px 24px rgba(0,0,0,.4); }
+  .role-card:nth-child(odd){ transform: rotate(-1.2deg); } .role-card:nth-child(even){ transform: rotate(1deg); }
+  .role-card:hover{ transform: rotate(0) translateY(-6px); border:0; }
+  .role-card::before{ content:""; position:absolute; top:-13px; left:50%; width:88px; height:28px; margin-left:-44px; transform: rotate(-3deg); background: rgba(191,176,101,.85); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .role-card:nth-child(even)::before{ background: rgba(169,192,203,.9); transform: rotate(3deg); }
+  .role-card::after{ left:0; right:0; bottom:0; top:auto; width:auto; height:10px; border-radius:0 0 6px 6px; background: var(--acc, #7a2c33); }
+  .role-card.r1{ --acc:#4f6f7f; } .role-card.r2{ --acc:#bfb065; } .role-card.r3{ --acc:#7a2c33; } .role-card.r4{ --acc:#53461c; }
+  .role-card.r2::after{ background:#bfb065; }
+  .role-count{ font-family: var(--hand); font-weight:700; font-size:1.6rem; color: var(--acc); }
+  .role-card.r2 .role-count{ color:#6b5d18; }
+  .role-name{ font-family: var(--hand); font-weight:700; font-size:2.3rem; line-height:.95; color:#29100c; }
+  .role-blurb{ font-family: var(--mono); font-size:1rem; color: var(--paper-soft); opacity:1; }
+  .role-go{ font-family: var(--mono); color:#29100c; }
+
+  /* role sections */
+  .role-section .kicker{ font-family: var(--mono); border-radius:3px; border:0; background: var(--ink); color: var(--cream) !important; padding:5px 14px; transform: rotate(-1.5deg); }
+  .role-section .section-head p{ font-family: var(--mono); font-size:1.02rem; }
+  .role-section .section-head h2{ font-size: clamp(2.2rem, 4.8vw, 3.4rem); }
+  .role-tools .skill-pill{ font-family: var(--mono); background: var(--paper); color: var(--paper-ink); border:1.5px dashed rgba(41,16,12,.4); border-radius:4px; }
+  .role-tools .hand{ font-family: var(--hand); font-size:1.6rem; }
+  .project-grid{ gap: 54px 38px; } .project-grid.cols3{ gap: 50px 28px; }
+
+  /* project cards become taped photo prints */
+  .project-card{ background: var(--paper); color: var(--paper-ink); border:0; border-radius:6px; padding: 14px 14px 10px; box-shadow: 0 14px 28px rgba(0,0,0,.35); position:relative; }
+  :root[data-theme="light"] .project-card{ box-shadow: 0 12px 24px rgba(41,16,12,.2); }
+  .project-card:nth-child(3n+1){ transform: rotate(-1.1deg); } .project-card:nth-child(3n+2){ transform: rotate(.8deg); } .project-card:nth-child(3n){ transform: rotate(-.4deg); }
+  .project-card:hover{ transform: rotate(0) translateY(-6px); box-shadow: 0 18px 32px rgba(0,0,0,.45); }
+  .project-card::before{ content:""; position:absolute; top:-13px; left:50%; width:92px; height:28px; margin-left:-46px; transform: rotate(-3deg); background: rgba(191,176,101,.85); box-shadow: 0 1px 2px rgba(0,0,0,.2); z-index:3; }
+  .project-card:nth-child(even)::before{ background: rgba(169,192,203,.9); transform: rotate(3deg); }
+  .project-thumb{ border:0; border-radius:4px; }
+  .project-thumb::before, .project-thumb::after{ border-color:#29100c; }
+  .thumb-no{ font-family: var(--mono); font-weight:700; font-size:.95rem; background: var(--paper); color:#29100c; border:0; border-radius:3px; padding:2px 10px; transform: rotate(-2deg); }
+  .thumb-title{ color:#f1eee5; }
+  .project-body{ padding: 18px 8px 10px; }
+  .project-body h3{ color:#29100c; }
+  .project-body p{ color: var(--paper-soft); }
+  .tag{ background: transparent; color:#29100c; border:1.5px dashed rgba(41,16,12,.35); border-radius:4px; font-family: var(--mono); font-weight:700; }
+  .btn{ background:#5a1d22; color:#efece2; border-color:#5a1d22; font-family: var(--mono); }
+  .btn:hover{ background:#29100c; border-color:#29100c; }
+
+  /* skills as paper notes */
+  .skill-card{ border:0 !important; border-radius:6px; padding: 52px 30px 30px; color: var(--paper-ink); box-shadow: 0 12px 24px rgba(0,0,0,.3); }
+  :root[data-theme="light"] .skill-card{ box-shadow: 0 10px 22px rgba(41,16,12,.18); }
+  .skill-card::before{ content:""; position:absolute; top:18px; left:22px; right:22px; height:14px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='14' viewBox='0 0 30 14'%3E%3Crect x='7' y='0' width='16' height='14' rx='3' fill='%235a1d22'/%3E%3C/svg%3E"); background-repeat:repeat-x; }
+  .skill-card:nth-child(1){ background:#efece2; transform: rotate(-.7deg); }
+  .skill-card:nth-child(2){ background:#f0ddd8; transform: rotate(.6deg); }
+  .skill-card:nth-child(3){ background:#dde6ea; transform: rotate(.5deg); }
+  .skill-card:nth-child(4){ background:#ebe6cc; transform: rotate(-.6deg); }
+  .skill-card h4{ font-family: var(--hand); font-weight:700; font-size:2.2rem; color:#7a2c33; }
+  .skill-card .skill-note{ font-family: var(--mono); color: var(--paper-soft); }
+  .skill-pill{ font-family: var(--mono); background: rgba(255,255,255,.55); color:#29100c; border:1.5px dashed rgba(41,16,12,.4); border-radius:4px; }
+  .cert-head h3{ font-size:1.8rem; }
+  .cert-card{ background: var(--paper); border:2px dashed rgba(41,16,12,.45); color: var(--paper-ink); }
+  .cert-card h4{ color:#29100c; }
+  .cert-card .meta{ color:#6b5d18; font-family: var(--mono); }
+  .cert-card .desc{ color: var(--paper-soft); }
+  .stamp{ color:#3f6475; border-color:#3f6475; }
+  .cert-card::before, .cert-card::after{ border-color: rgba(41,16,12,.45); }
+  @media (max-width: 560px){
+    .filmstrip{ grid-template-columns: repeat(3,1fr); padding: 36px 16px; }
+    .film-frame:nth-of-type(4){ display:none; }
+    .sticky-note{ right:-6px; font-size:1.3rem; }
+    .name-banner h1{ padding: 8px 34px 12px; }
+    .about-note{ padding: 48px 22px 30px; }
+  }
+  @media (max-width: 640px){
+    nav .wrap{ padding: 8px 16px; gap: 6px; }
+    .nav-name{ font-size:1.6rem; }
+    .nav-right{ width:100%; justify-content:space-between; gap:8px; flex-wrap:nowrap; }
+    .nav-links{ overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
+    .nav-links::-webkit-scrollbar{ display:none; }
+    .nav-links a{ white-space:nowrap; padding:6px 10px; font-size:.95rem; }
+    .theme-switch{ flex:none; }
+    .theme-switch button{ padding:5px 10px; font-size:.9rem; }
+  }
+  /* ICON COVERS */
+  .project-thumb{ --ic:#bfb065; background-image: radial-gradient(rgba(241,238,229,.16) 1.6px, transparent 1.8px); background-size: 18px 18px; }
+  .project-thumb.t5, .project-thumb.t7{ --ic:#a9c0cb; }
+  .project-thumb::before, .project-thumb::after{ display:none; }
+  .thumb-icon{ position:absolute; right:22px; top:50%; width:112px; height:112px; transform: translateY(-50%) rotate(5deg); z-index:1; filter: drop-shadow(0 4px 0 rgba(41,16,12,.35)); }
+  .project-grid.cols3 .thumb-icon{ width:96px; height:96px; right:16px; }
+  .ic{ fill:none; stroke:#f1eee5; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+  .ic .acc{ fill: var(--ic); } .ic .accs{ stroke: var(--ic); } .ic .dk{ fill:#29100c; } .ic .dot{ fill:#f1eee5; }
+  .ic .acc, .ic .dk, .ic .dot{ stroke:#f1eee5; }
+  .ic g.acc, .ic g.dot{ stroke:none; }
+  /* photo booth frames */
+  .film-frame .pic img{ filter:none !important; transform:none !important; object-position: 50% 30%; }
+  /* name font: Reenie Beanie */
+  .nav-name{ font-family:'Reenie Beanie', cursive; font-weight:400; font-size:2.5rem; line-height:1; letter-spacing:.01em; }
+  .name-banner h1{ font-family:'Reenie Beanie', cursive; font-weight:400; font-size: clamp(3rem, 8.5vw, 5.2rem); letter-spacing:.02em; padding: 6px 64px 12px; line-height:1; }
+  @media (max-width: 640px){ .nav-name{ font-size:2.1rem; } .name-banner h1{ padding: 6px 34px 10px; } }
+  /* all handwriting is Reenie Beanie (thin face, so sizes are bumped up) */
+  .hand{ font-weight:400; font-size:1.95rem; line-height:1; }
+  .role-tools .hand{ font-size:2.1rem; }
+  .sticky-note{ font-weight:400; font-size:2.15rem; line-height:.95; max-width:170px; }
+  .picker .section-head h2{ font-weight:400; font-size: clamp(3.4rem, 8vw, 5.6rem); line-height:.95; letter-spacing:.01em; }
+  .picker .section-head h2 em{ font-weight:400; }
+  .role-count{ font-weight:400; font-size:2.1rem; }
+  .role-name{ font-weight:400; font-size:3.1rem; line-height:.9; }
+  .skill-card h4{ font-weight:400; font-size:3rem; line-height:1; }
+  @media (max-width: 560px){ .sticky-note{ font-size:1.8rem; } }
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Verine Tirta Hayatma</div>
+    <div class="nav-right">
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#data">Data</a>
+      <a href="#business">Business</a>
+      <a href="#marketing">Marketing</a>
+      <a href="#ai">AI</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-btn="dark" aria-pressed="true">☾ Dark</button>
+        <button type="button" data-theme-btn="light" aria-pressed="false">☀ Light</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero scrap-hero" id="about">
+  <div class="wrap">
+    <div class="issue">Portfolio · 2026</div>
+    <div class="filmstrip">
+      <div class="film-frame"><div class="pic"><img class="p1" src="photo-strip-1.jpg" alt="Verine smiling softly in a photo booth shot" loading="eager"></div></div>
+      <div class="film-frame"><div class="pic"><img class="p2" src="photo-strip-2.jpg" alt="Verine with a hand in her hair in a photo booth shot" loading="eager"></div></div>
+      <div class="film-frame"><div class="pic"><img class="p3" src="photo-strip-3.jpg" alt="Verine pouting with her hands under her chin in a photo booth shot" loading="eager"></div></div>
+      <div class="film-frame"><div class="pic"><img class="p4" src="photo-strip-4.jpg" alt="Verine smiling with her eyes closed in a photo booth shot" loading="eager"></div></div>
+      <div class="sticky-note">hello from Seattle!</div>
+    </div>
+    <div class="name-banner"><h1>Verine Tirta Hayatma</h1></div>
+    <div class="scroll-hint"><svg class="arrow" width="48" height="32" viewBox="0 0 48 32" aria-hidden="true"><path d="M44 5 C 34 26, 15 28, 5 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 17 L 6 7 M5 17 L 15 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>scroll to find out more</span><svg class="arrow" width="48" height="32" viewBox="0 0 48 32" aria-hidden="true"><path d="M44 5 C 34 26, 15 28, 5 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 17 L 6 7 M5 17 L 15 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    <div class="note about-note">
+      <div class="role">Business Administration · Technology &amp; Innovation Management · Data Analytics Minor</div>
+      <p class="bio">I'm a Business Administration graduate who likes turning research and data into decisions businesses can actually act on. This portfolio collects projects from my college years and beyond, from market research studies to data analysis and marketing work. I'm looking for roles in business analysis, marketing, and data analytics.</p>
+      <div class="offclock">
+        <span class="hand">off the clock:</span>
+        <span class="sticker s1">travel</span>
+        <span class="sticker s2">fashion</span>
+        <span class="sticker s3">art</span>
+      </div>
+      <div class="contact-row">
+        <a class="contact-pill" href="mailto:verinetirta@gmail.com">✉ Email me</a>
+        <a class="contact-pill alt" href="https://www.linkedin.com/in/verine-hayatma/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="contact-pill alt" href="Verine_Hayatma-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker-wrap" aria-hidden="true"><div class="ticker">
+  <div class="ticker-track">
+    <span><b>✺</b>Business analysis</span><span><b>✺</b>Marketing</span><span><b>✺</b>Data analytics</span><span><b>✺</b>Storytelling with numbers</span><span><b>✺</b>Creative direction</span>
+    <span><b>✺</b>Business analysis</span><span><b>✺</b>Marketing</span><span><b>✺</b>Data analytics</span><span><b>✺</b>Storytelling with numbers</span><span><b>✺</b>Creative direction</span>
+  </div>
+</div></div>
+
+<section id="projects" class="picker">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Start here</div>
+      <h2>Pick the <em>role</em> you are hiring for</h2>
+      <p>My projects are grouped by the kind of work they show. Choose a role to jump straight to the relevant case studies.</p>
+    </div>
+    <div class="role-grid">
+      <a class="role-card r1" href="#data"><span class="role-count">3 projects</span><span class="role-name">Data Analytics</span><span class="role-blurb">Surveys, dashboards, regression, and clustering</span><span class="role-go">Jump to section ↓</span></a>
+      <a class="role-card r2" href="#business"><span class="role-count">3 projects</span><span class="role-name">Business Analysis</span><span class="role-blurb">Strategy, planning, and market research</span><span class="role-go">Jump to section ↓</span></a>
+      <a class="role-card r3" href="#marketing"><span class="role-count">4 projects</span><span class="role-name">Marketing &amp; Content</span><span class="role-blurb">Campaigns, PR, and brand content</span><span class="role-go">Jump to section ↓</span></a>
+      <a class="role-card r4" href="#ai"><span class="role-count">2 projects</span><span class="role-name">AI &amp; Automation</span><span class="role-blurb">AI agents and process automation</span><span class="role-go">Jump to section ↓</span></a>
+    </div>
+    <div class="to-top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+
+<section id="data" class="role-section r1">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">If you are hiring a data analyst</div>
+      <h2>Turning messy numbers into <em>clear answers</em></h2>
+      <p>Surveys, dashboards, and machine learning on real datasets, always ending in something a team can act on.</p>
+      <div class="role-tools"><span class="hand">tools:</span><span class="skill-pill">Tableau</span><span class="skill-pill">SPSS</span><span class="skill-pill">R / RStudio</span><span class="skill-pill">Python</span><span class="skill-pill">Excel</span></div>
+    </div>
+    <div class="project-grid cols3">
+      <div class="project-card">
+        <div class="project-thumb t1"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 C36 14 48 22 48 38 C48 48 41 58 32 58 C23 58 16 49 16 39 C16 31 21 26 24 20 C26 25 28 27 30 28 C31 20 30 12 32 5 Z"/><path class="acc" d="M32 52 C27 52 24 48 24 44 C24 39 29 36 31 31 C34 35 40 39 40 45 C40 49 37 52 32 52 Z"/></svg><span class="thumb-no">No. 01</span><span class="thumb-title">Carolina Smoke BBQ</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Market Research</span><span class="tag">SPSS</span><span class="tag">Qualtrics</span></div>
+          <h3>Carolina Smoke BBQ: Customer Research</h3>
+          <p>Designed and ran an 87-response survey for a local BBQ restaurant, then used regression analysis to find that staff service, food quality, and price fairness explain 86.9% of customer satisfaction.</p>
+          <a class="btn" href="carolina-smoke-portfolio.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t3"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="6" width="56" height="50" rx="5"/><path d="M10 14 H28"/><circle cx="22" cy="34" r="12"/><path class="acc" d="M22 34 V22 A12 12 0 0 1 34 34 Z"/><rect class="acc" x="40" y="40" width="5" height="10"/><rect class="acc" x="47" y="32" width="5" height="18"/><rect class="acc" x="54" y="24" width="4" height="26"/></svg><span class="thumb-no">No. 02</span><span class="thumb-title">Tableau</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Data Visualization</span><span class="tag">Tableau</span></div>
+          <h3>Family Survey Data: Tableau Analysis</h3>
+          <p>Cleaned and visualized 7,000+ Edmonds School District family survey responses into a KPI dashboard and Tableau story built for stakeholder decision-making.</p>
+          <a class="btn" href="family-survey-tableau.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t6"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="20" cy="21" rx="12" ry="11" stroke-dasharray="4 5"/><ellipse cx="46" cy="21" rx="12" ry="11" stroke-dasharray="4 5"/><ellipse cx="32" cy="47" rx="15" ry="10" stroke-dasharray="4 5"/><g class="acc"><circle cx="16" cy="18" r="2.8"/><circle cx="23" cy="16" r="2.8"/><circle cx="25" cy="24" r="2.8"/><circle cx="17" cy="26" r="2.8"/></g><g class="dot"><circle cx="42" cy="18" r="2.8"/><circle cx="49" cy="16" r="2.8"/><circle cx="50" cy="25" r="2.8"/><circle cx="43" cy="26" r="2.8"/></g><g class="acc"><circle cx="26" cy="44" r="2.8"/><circle cx="35" cy="42" r="2.8"/><circle cx="39" cy="50" r="2.8"/><circle cx="29" cy="52" r="2.8"/></g></svg><span class="thumb-no">No. 03</span><span class="thumb-title">Customer Segmentation</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Data Science</span><span class="tag">Python</span><span class="tag">Machine Learning</span></div>
+          <h3>Customer Segmentation for a Future Lifestyle Brand</h3>
+          <p>Used K-means clustering, PCA, and t-SNE on 3,900 customers to test whether loyal shoppers or big spenders are more valuable, market research for Tamu Wear, the lifestyle brand I'm building with my sisters.</p>
+          <a class="btn" href="customer-segmentation-project.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+
+<section id="business" class="role-section r2">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">If you are hiring a business analyst</div>
+      <h2>Making recommendations that <em>hold up</em></h2>
+      <p>Strategy simulations, business plans, and market research that finish with a clear call and the numbers behind it.</p>
+      <div class="role-tools"><span class="hand">tools:</span><span class="skill-pill">Excel</span><span class="skill-pill">SWOT &amp; Five Forces</span><span class="skill-pill">Financial Projections</span><span class="skill-pill">Market Research</span></div>
+    </div>
+    <div class="project-grid cols3">
+      <div class="project-card">
+        <div class="project-thumb t2"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 8 V54 H56"/><rect class="acc" x="16" y="38" width="8" height="16" rx="1"/><rect class="acc" x="29" y="30" width="8" height="24" rx="1"/><rect class="acc" x="42" y="22" width="8" height="32" rx="1"/><path d="M14 26 L26 16 L34 21 L54 6"/><path d="M45 6 H54 V15"/></svg><span class="thumb-no">No. 01</span><span class="thumb-title">Capsim</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Business Strategy</span><span class="tag">Capsim</span><span class="tag">Finance</span></div>
+          <h3>Business Strategy Capstone</h3>
+          <p>Ran a manufacturing company through 8 rounds of the Capsim simulation, recovering from early forecasting losses to finish above the industry average in both revenue and profit.</p>
+          <a class="btn" href="business-strategy-capstone.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t7"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="18" width="40" height="28" rx="3"/><path d="M44 27 H54 L60 36 V46 H44 Z"/><rect class="acc" x="10" y="24" width="24" height="11" rx="1"/><path d="M8 18 L10 24 M18 18 L18 24 M28 18 L28 24 M38 18 L36 24"/><circle class="dk" cx="16" cy="48" r="5.5"/><circle class="dk" cx="50" cy="48" r="5.5"/></svg><span class="thumb-no">No. 02</span><span class="thumb-title">EmeraldEats</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Business Plan</span><span class="tag">Strategy</span><span class="tag">Information Systems</span></div>
+          <h3>EmeraldEats: Business Plan for a Pop-Up Discovery App</h3>
+          <p>With a team of four, wrote a full business plan for a Seattle app that helps people find food trucks and pop-ups. As CMO/COO, I shaped the go-to-market plan, backed by survey data, financial projections, and a 12 week launch timeline.</p>
+          <a class="btn" href="emerald-eats-business-plan.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t1"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 C36 14 48 22 48 38 C48 48 41 58 32 58 C23 58 16 49 16 39 C16 31 21 26 24 20 C26 25 28 27 30 28 C31 20 30 12 32 5 Z"/><path class="acc" d="M32 52 C27 52 24 48 24 44 C24 39 29 36 31 31 C34 35 40 39 40 45 C40 49 37 52 32 52 Z"/></svg><span class="thumb-no">No. 03</span><span class="thumb-title">Carolina Smoke BBQ</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Market Research</span><span class="tag">SPSS</span><span class="tag">Qualtrics</span></div>
+          <h3>Carolina Smoke BBQ: Customer Research</h3>
+          <p>Designed and ran an 87-response survey for a local BBQ restaurant, then used regression analysis to find that staff service, food quality, and price fairness explain 86.9% of customer satisfaction.</p>
+          <a class="btn" href="carolina-smoke-portfolio.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+
+<section id="marketing" class="role-section r3">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">If you are hiring for marketing</div>
+      <h2>Content people <em>show up for</em></h2>
+      <p>Campaigns, PR, and go-to-market planning, from a Y2K event that hit 21K+ views to a nonprofit fundraiser.</p>
+      <div class="role-tools"><span class="hand">tools:</span><span class="skill-pill">Photoshop</span><span class="skill-pill">Canva</span><span class="skill-pill">Social Media</span><span class="skill-pill">Google Analytics</span></div>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-thumb t4"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><path class="acc" d="M26 6 C28 20 32 24 46 26 C32 28 28 32 26 46 C24 32 20 28 6 26 C20 24 24 20 26 6 Z"/><path d="M48 34 C49 41 51 43 58 44 C51 45 49 47 48 54 C47 47 45 45 38 44 C45 43 47 41 48 34 Z"/><path d="M50 6 V16 M45 11 H55"/></svg><span class="thumb-no">No. 01</span><span class="thumb-title">Y2K Campaign</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Graphic Design</span><span class="tag">Photoshop</span><span class="tag">Marketing</span></div>
+          <h3>PERMIAS Seattle: Creative Content</h3>
+          <p>Designed the visual identity and promotional campaign for a Y2K-themed event, one of the organization's biggest of the year, reaching 21K+ views using Photoshop for the full creative direction.</p>
+          <a class="btn" href="permias-creative-content.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t5"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><circle class="acc" cx="32" cy="32" r="13"/><path d="M32 7 V13 M32 51 V57 M7 32 H13 M51 32 H57 M14.3 14.3 L18.6 18.6 M49.7 14.3 L45.4 18.6 M14.3 49.7 L18.6 45.4 M49.7 49.7 L45.4 45.4"/><path class="dk" d="M32 25 C36 30 38 33 38 36 A6 6 0 0 1 26 36 C26 33 28 30 32 25 Z"/></svg><span class="thumb-no">No. 02</span><span class="thumb-title">Solar Chapter</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Leadership</span><span class="tag">Public Relations</span><span class="tag">Nonprofit</span></div>
+          <h3>Solar Chapter USA: Marketing &amp; PR</h3>
+          <p>Led marketing and PR for a nonprofit clean water access project reaching Desa Seo village and SMK Binauni school, building content strategy, brand voice, and a community fundraiser.</p>
+          <a class="btn" href="solar-chapter-leadership.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t7"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="18" width="40" height="28" rx="3"/><path d="M44 27 H54 L60 36 V46 H44 Z"/><rect class="acc" x="10" y="24" width="24" height="11" rx="1"/><path d="M8 18 L10 24 M18 18 L18 24 M28 18 L28 24 M38 18 L36 24"/><circle class="dk" cx="16" cy="48" r="5.5"/><circle class="dk" cx="50" cy="48" r="5.5"/></svg><span class="thumb-no">No. 03</span><span class="thumb-title">EmeraldEats</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Business Plan</span><span class="tag">Strategy</span><span class="tag">Information Systems</span></div>
+          <h3>EmeraldEats: Business Plan for a Pop-Up Discovery App</h3>
+          <p>With a team of four, wrote a full business plan for a Seattle app that helps people find food trucks and pop-ups. As CMO/COO, I shaped the go-to-market plan, backed by survey data, financial projections, and a 12 week launch timeline.</p>
+          <a class="btn" href="emerald-eats-business-plan.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t6"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="20" cy="21" rx="12" ry="11" stroke-dasharray="4 5"/><ellipse cx="46" cy="21" rx="12" ry="11" stroke-dasharray="4 5"/><ellipse cx="32" cy="47" rx="15" ry="10" stroke-dasharray="4 5"/><g class="acc"><circle cx="16" cy="18" r="2.8"/><circle cx="23" cy="16" r="2.8"/><circle cx="25" cy="24" r="2.8"/><circle cx="17" cy="26" r="2.8"/></g><g class="dot"><circle cx="42" cy="18" r="2.8"/><circle cx="49" cy="16" r="2.8"/><circle cx="50" cy="25" r="2.8"/><circle cx="43" cy="26" r="2.8"/></g><g class="acc"><circle cx="26" cy="44" r="2.8"/><circle cx="35" cy="42" r="2.8"/><circle cx="39" cy="50" r="2.8"/><circle cx="29" cy="52" r="2.8"/></g></svg><span class="thumb-no">No. 04</span><span class="thumb-title">Customer Segmentation</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">Data Science</span><span class="tag">Python</span><span class="tag">Machine Learning</span></div>
+          <h3>Customer Segmentation for a Future Lifestyle Brand</h3>
+          <p>Used K-means clustering, PCA, and t-SNE on 3,900 customers to test whether loyal shoppers or big spenders are more valuable, market research for Tamu Wear, the lifestyle brand I'm building with my sisters.</p>
+          <a class="btn" href="customer-segmentation-project.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+
+<section id="ai" class="role-section r4">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">If you want to see how I work with AI</div>
+      <h2>Building <em>systems</em> that do the busywork</h2>
+      <p>An AI job search agent and a portfolio built through AI collaboration, both with clear guardrails.</p>
+      <div class="role-tools"><span class="hand">tools:</span><span class="skill-pill">Claude</span><span class="skill-pill">Automation</span><span class="skill-pill">Process Design</span></div>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-thumb t8"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="10" width="40" height="48" rx="5"/><rect class="acc" x="24" y="4" width="16" height="10" rx="3"/><path class="accs" d="M20 28 L24 32 L31 23 M20 44 L24 48 L31 39"/><path d="M37 28 H46 M37 44 H46"/></svg><span class="thumb-no">No. 01</span><span class="thumb-title">Chief of Staff</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">AI Agent</span><span class="tag">Automation</span><span class="tag">Job Tracker</span></div>
+          <h3>Chief of Staff: AI Job Search Agent</h3>
+          <p>Built a personal AI agent that finds new roles daily, logs every application in a shared job tracker, and drafts recruiter follow-ups, with guardrails so nothing goes out without my approval.</p>
+          <a class="btn" href="chief-of-staff-agent.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb t9"><svg class="thumb-icon ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 22 L10 34 L22 46"/><path d="M42 22 L54 34 L42 46"/><path class="accs" d="M36 16 L28 52"/><path class="acc" d="M52 4 C52.8 8 54 9.2 58 10 C54 10.8 52.8 12 52 16 C51.2 12 50 10.8 46 10 C50 9.2 51.2 8 52 4 Z"/></svg><span class="thumb-no">No. 02</span><span class="thumb-title">Built with AI</span></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">AI Collaboration</span><span class="tag">Web Design</span><span class="tag">Meta</span></div>
+          <h3>Building This Portfolio with AI</h3>
+          <p>This site itself, designed and built through iterative direction of Claude, an AI model, covering design decisions, content curation, and deployment.</p>
+          <a class="btn" href="ai-portfolio-project.html">View full case study <span>→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+
+<div class="squig-divider" aria-hidden="true"></div>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">The toolkit</div>
+      <h2>What I bring to the <em>table</em></h2>
+      <p>Skills built across coursework, internships, and the projects on this site.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Technical</h4>
+        <p class="skill-note">R/RStudio from a Data Management course covering base R, the tidyverse, data cleaning, joins, and functions</p>
+        <div class="skill-pills">
+          <span class="skill-pill">Tableau</span>
+          <span class="skill-pill">SPSS</span>
+          <span class="skill-pill">R / RStudio</span>
+          <span class="skill-pill">Tidyverse</span>
+          <span class="skill-pill">Data Management</span>
+          <span class="skill-pill">Microsoft Excel</span>
+          <span class="skill-pill">WordPress</span>
+          <span class="skill-pill">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Marketing &amp; Design</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">Canva</span>
+          <span class="skill-pill">Adobe Photoshop</span>
+          <span class="skill-pill">Social Media Marketing</span>
+          <span class="skill-pill">Content Strategy</span>
+          <span class="skill-pill">Digital Marketing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Data &amp; Analytics</h4>
+        <div class="skill-pills">
+          <span class="skill-pill">Data Visualization</span>
+          <span class="skill-pill">Data Cleaning &amp; Wrangling</span>
+          <span class="skill-pill">Survey Analysis</span>
+          <span class="skill-pill">Regression Analysis</span>
+          <span class="skill-pill">t-Tests &amp; ANOVA</span>
+          <span class="skill-pill">Statistical Analysis</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">K-Means Clustering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Business &amp; Strategy</h4>
+        <p class="skill-note">From business planning coursework, the capstone simulation, and my AI agent project</p>
+        <div class="skill-pills">
+          <span class="skill-pill">Business Planning</span>
+          <span class="skill-pill">Market Research</span>
+          <span class="skill-pill">Go-to-Market Strategy</span>
+          <span class="skill-pill">Competitive Analysis</span>
+          <span class="skill-pill">SWOT &amp; Five Forces</span>
+          <span class="skill-pill">Financial Projections</span>
+          <span class="skill-pill">Information Systems</span>
+          <span class="skill-pill">Process Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-head">
+      <div class="kicker">Souvenirs</div>
+      <h3>Certifications I've <em>collected</em></h3>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="stamp">Nov<br>2025</div>
+        <h4>Market Research Simternship®</h4>
+        <div class="meta">Stukent · Completed November 18, 2025</div>
+        <p class="desc">Simulated market research experience covering survey design, sampling plan selection, focus group guides, cross-tabulation analysis, and translating findings into strategic recommendations.</p>
+      </div>
+      <div class="cert-card">
+        <div class="stamp">Nov<br>2025</div>
+        <h4>Manage GA4 Data and Learn to Read Reports</h4>
+        <div class="meta">LinkedIn Learning · Completed November 20, 2025</div>
+        <p class="desc">Learned to manage Google Analytics 4 data and interpret reports to draw actionable marketing insights.</p>
+      </div>
+      <div class="cert-card">
+        <div class="stamp">Nov<br>2025</div>
+        <h4>Get Started Using Google Analytics</h4>
+        <div class="meta">LinkedIn Learning · Completed November 11, 2025</div>
+        <p class="desc">Learned the fundamentals of setting up a Google Analytics account and understanding key tracking and reporting features.</p>
+      </div>
+      <div class="cert-card">
+        <div class="stamp">Apr<br>2025</div>
+        <h4>Innovation Implementation</h4>
+        <div class="meta">Harvard ManageMentor, Harvard Business Publishing · April 28, 2025</div>
+        <p class="desc">Completed Harvard Business Publishing's course on turning innovative ideas into practical, implemented outcomes within an organization.</p>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's make something <em>good</em> together.</h2>
+    <p>I'm open to roles in business analysis, marketing, and data analytics. The fastest way to reach me is email.</p>
+    <div class="contact-row">
+      <a class="contact-pill" href="mailto:verinetirta@gmail.com">verinetirta@gmail.com</a>
+      <a class="contact-pill" href="https://www.linkedin.com/in/verine-hayatma/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="contact-pill" href="Verine_Hayatma-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    </div>
+    <div class="fine"><span>Verine Tirta Hayatma · Portfolio</span><span>Made with a lot of coffee and some help from Claude</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('[data-theme-btn]');
+  function paint(){ var m=root.getAttribute('data-theme'); btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme-btn')===m ? 'true':'false'); }); }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ var m=b.getAttribute('data-theme-btn'); root.setAttribute('data-theme',m); try{localStorage.setItem('theme',m)}catch(e){} paint(); }); });
+  paint();
+})();
+</script>
+</body>
+</html>
