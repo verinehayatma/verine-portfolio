@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var t="dark";try{t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Solar Chapter USA — Marketing &amp; PR Leadership</title>
+<title>Solar Chapter USA: Marketing &amp; PR Leadership</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy: #0d2b2b; --deep-teal: #0f4c4c; --teal: #17958a; --sky: #7fd8cf;
@@ -81,13 +83,157 @@
   footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center; }
   footer strong{ color:white; }
 </style>
+<style>
+/* ===================== SCRAPBOOK CASE STUDY THEME ===================== */
+:root{
+  --board-bg:#29100c; --board-ink:#e5e3da; --board-soft:#c4beae; --board-line:#4a2a24; --board-accent:#bfb065;
+  --nav-bg:rgba(41,16,12,.92); --sheet:#efece2; --shadow:0 12px 24px rgba(0,0,0,.38);
+  --mono:'Courier Prime','Courier New',monospace; --hand:'Reenie Beanie',cursive; --serif:'Fraunces',Georgia,serif;
+  color-scheme:dark;
+  /* old variable names remapped to the new palette */
+  --navy:var(--board-ink); --deep-blue:var(--board-ink); --blue:var(--board-accent); --sky:var(--board-accent);
+  --paper:var(--board-bg); --ink:var(--board-ink); --ink-soft:var(--board-soft); --line:var(--board-line);
+  --pale-blue:#f0ddd8; --ember:#8a7a22; --ember-soft:#ebe3b5;
+  --green:#5f8798; --green-soft:#d3e0e7; --green-dark:#2d4a57;
+  --gold:#a8902a; --gold-soft:#ebe3b5; --gold-dark:#4f4208;
+  --emerald:#5f8798; --emerald-dark:#2d4a57; --emerald-soft:#d3e0e7; --lime:#bfb065; --lime-soft:#ebe3b5;
+  --teal:#5f8798; --deep-teal:#2d4a57; --pale-teal:#d3e0e7; --sun:#bfb065; --sun-soft:#ebe3b5;
+  --purple:#7a2c33; --deep-purple:#5a1d22; --lilac:#bfb065; --pale-purple:#f0ddd8; --pink:#7a2c33; --pink-soft:#f0ddd8;
+  --radius:6px;
+}
+:root[data-theme="light"]{
+  --board-bg:#e5e3da; --board-ink:#29100c; --board-soft:#5c4a43; --board-line:#cfcabb; --board-accent:#6b5d18;
+  --nav-bg:rgba(229,227,218,.92); --sheet:#f4f1e8; --shadow:0 10px 22px rgba(41,16,12,.2); color-scheme:light;
+}
+html{ scroll-padding-top:76px; overflow-x:clip; }
+body{ background:var(--board-bg); color:var(--board-ink); font-family:'DM Sans',-apple-system,sans-serif; font-size:17px; line-height:1.65; overflow-x:clip; }
+body::after{ content:""; position:fixed; inset:0; pointer-events:none; z-index:60; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.07; }
+:root[data-theme="light"] body::after{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.06; }
+h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; }
+.hero-stat .num,.callout .big,.stat-card .num,.persona-card .val,.flow-step::before{ font-family:var(--serif); font-weight:600; }
+.tl-item .wk{ font-family:var(--mono); }
+
+/* ---------- NAV ---------- */
+nav.site-nav{ position:sticky; top:0; background:var(--nav-bg); backdrop-filter:blur(8px); border-bottom:2px dashed var(--board-line); z-index:70; }
+nav.site-nav .wrap{ display:flex; justify-content:space-between; align-items:center; padding:12px 32px; gap:16px; flex-wrap:wrap; }
+.nav-name{ font-family:var(--hand); font-weight:400; font-size:2.5rem; line-height:1; color:var(--board-ink); letter-spacing:.01em; }
+.nav-right{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.nav-links{ display:flex; gap:6px; flex-wrap:wrap; }
+.nav-links a{ font-weight:600; font-size:1rem; padding:7px 16px; border-radius:999px; color:var(--board-soft); }
+.nav-links a:hover{ background:var(--board-accent); color:var(--board-bg); }
+.theme-switch{ display:inline-flex; border:2px solid #66505b; border-radius:999px; padding:3px; background:rgba(127,127,127,.12); }
+.theme-switch button{ font:inherit; font-weight:700; font-size:.95rem; color:var(--board-soft); background:transparent; border:0; border-radius:999px; padding:6px 14px; cursor:pointer; }
+.theme-switch button[aria-pressed="true"]{ background:var(--board-ink); color:var(--board-bg); }
+.theme-switch button:focus-visible{ outline:2px solid var(--board-accent); outline-offset:2px; }
+
+/* ---------- HERO ---------- */
+.hero{ background:none; color:var(--board-ink); padding:64px 0 0; overflow-x:clip; overflow-y:visible; position:relative; }
+.hero::after{ content:""; display:block; position:relative; right:auto; bottom:auto; width:104%; margin-left:-2%; height:34px; margin-top:64px; border-radius:0; transform:rotate(-.5deg);
+  background-color:#6e2229; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Crect x='5' y='0' width='15' height='12' rx='3' fill='%23e5e3da'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Crect x='5' y='0' width='15' height='12' rx='3' fill='%23e5e3da'/%3E%3C/svg%3E"); background-repeat:repeat-x,repeat-x; background-position:center 5px,center calc(100% - 5px); box-shadow:0 8px 16px rgba(0,0,0,.25); }
+.hero .wrap{ position:relative; }
+.back-link{ font-family:var(--mono); font-weight:700; font-size:1rem; color:var(--board-ink); border:2px dashed var(--board-soft); border-radius:999px; padding:7px 18px; margin-bottom:30px; text-decoration:none; transition:background .15s ease; }
+.back-link:hover{ background:var(--board-ink); color:var(--board-bg); }
+.eyebrow-tag{ display:table; background:#bfb065; color:#29100c; border:0; border-radius:3px; font-family:var(--mono); font-weight:700; font-size:.98rem; padding:6px 16px; transform:rotate(-1.4deg); margin-bottom:26px; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+.hero h1{ color:var(--board-ink); font-family:var(--serif); font-weight:600; font-size:clamp(2.3rem,5.2vw,3.9rem); line-height:1.05; letter-spacing:-.02em; max-width:21ch; }
+.hero .sub{ color:var(--board-soft); font-size:1.18rem; max-width:58ch; margin-top:22px; }
+.hero-stat-row{ gap:22px; margin-top:46px; }
+.hero-stat{ background:var(--sheet); border:0; border-radius:4px; padding:20px 24px 16px; min-width:150px; box-shadow:var(--shadow); position:relative; --navy:#29100c; --ink:#29100c; --ink-soft:#5c4a43; }
+.hero-stat:nth-child(odd){ transform:rotate(-1.4deg); } .hero-stat:nth-child(even){ transform:rotate(1.1deg); }
+.hero-stat .num{ color:#7a2c33; font-size:1.85rem; line-height:1.1; }
+.hero-stat .lbl{ color:#5c4a43; font-family:var(--mono); font-size:.95rem; }
+.hero-cover{ position:absolute; right:32px; top:-6px; width:190px; height:190px; transform:rotate(4deg); border:7px solid var(--sheet); border-radius:3px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; background-color:var(--a); background-image:radial-gradient(rgba(241,238,229,.16) 1.6px,transparent 1.8px); background-size:18px 18px; }
+.hero-cover::before{ content:""; position:absolute; top:-18px; left:50%; width:92px; height:28px; margin-left:-46px; transform:rotate(-3deg); background:rgba(191,176,101,.9); box-shadow:0 1px 2px rgba(0,0,0,.2); }
+.hero-cover svg{ width:118px; height:118px; filter:drop-shadow(0 4px 0 rgba(41,16,12,.35)); }
+@media (max-width:980px){ .hero-cover{ display:none; } }
+
+/* ---------- SECTIONS ---------- */
+section{ padding:64px 0 22px; border-bottom:0; }
+.kicker{ display:inline-block; background:var(--board-ink); color:var(--board-bg); font-family:var(--mono); font-weight:700; font-size:.95rem; padding:5px 14px; border-radius:3px; transform:rotate(-1.4deg); margin-bottom:16px; }
+.section-head h2{ color:var(--board-ink); font-size:clamp(2rem,4.2vw,3rem); letter-spacing:-.015em; line-height:1.08; }
+.section-head p{ color:var(--board-soft); font-size:1.1rem; }
+
+/* ---------- PAPER CARDS ---------- */
+.card,.chart-card,.test-card,.flow-step,.rec-card,.round-card,.persona-card,.method-card,.seg-card,.force,.stat-card,.tl-item,.embed-card,.photo-card,.viz-frame-card,.tracker-card{
+  --navy:#29100c; --deep-blue:#5a1d22; --blue:#7a2c33; --sky:#bfb065; --ink:#29100c; --ink-soft:#5c4a43; --line:rgba(41,16,12,.2);
+  background:var(--sheet); color:#29100c; border-radius:4px; box-shadow:var(--shadow); position:relative;
+}
+.card,.chart-card,.test-card,.persona-card,.stat-card,.seg-card,.tracker-card{ border-color:rgba(41,16,12,.12); }
+.card::after,.chart-card::after,.test-card::after,.persona-card::after,.stat-card::after,.seg-card::after,.tracker-card::after{
+  content:""; position:absolute; top:-12px; left:50%; width:86px; height:26px; margin-left:-43px; transform:rotate(-2.5deg); background:rgba(191,176,101,.88); box-shadow:0 1px 2px rgba(0,0,0,.2); pointer-events:none; z-index:2; }
+.card:nth-child(even)::after,.chart-card:nth-child(even)::after,.test-card:nth-child(even)::after,.persona-card:nth-child(even)::after,.stat-card:nth-child(even)::after,.seg-card:nth-child(even)::after{ background:rgba(169,192,203,.92); transform:rotate(2.5deg); }
+.rec-card:nth-child(odd),.round-card:nth-child(odd),.persona-card:nth-child(odd),.stat-card:nth-child(odd),.tl-item:nth-child(odd),.test-card:nth-child(odd){ transform:rotate(-.5deg); }
+.rec-card:nth-child(even),.round-card:nth-child(even),.persona-card:nth-child(even),.stat-card:nth-child(even),.tl-item:nth-child(even),.test-card:nth-child(even){ transform:rotate(.4deg); }
+.chart-card h3,.card h3,.test-card h3{ font-family:var(--serif); }
+.badge,.pill,.level,.sample-badge,.tool-pill,.skill-tag,.tracker th,.flow-step .tag,.pval span{ font-family:var(--mono); }
+.badge,.level,.pill,.sample-badge{ border-radius:3px; }
+.callout{ background:#5a1d22; color:#e5e3da; border-radius:4px; box-shadow:var(--shadow); }
+.callout .big{ color:#bfb065; }
+.callout p{ color:#e3d3bc; }
+.flow-arrow{ color:var(--board-soft); }
+.photo-card img{ border-radius:0; }
+.chart-card img{ border:0; border-radius:2px; }
+.tracker th{ border-radius:0; }
+.skill-tag{ background:var(--sheet); color:#29100c; border:1.5px dashed rgba(41,16,12,.45); border-radius:4px; font-weight:700; }
+.btn{ background:#7a2c33; color:#efece2; border-radius:4px; font-family:var(--mono); border:2px solid #efece2; text-decoration:none; }
+.btn:hover{ background:#29100c; }
+.viz-frame-card iframe{ border-radius:2px; }
+
+/* ---------- BACK TO TOP ---------- */
+.to-top{ display:flex; justify-content:flex-end; margin-top:36px; }
+.to-top a{ display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-weight:700; font-size:1rem; padding:10px 20px; border-radius:999px; border:2px solid var(--board-soft); color:var(--board-soft); text-decoration:none; transition:background .15s ease,color .15s ease,transform .15s ease; }
+.to-top a:hover{ background:var(--board-accent); border-color:var(--board-accent); color:var(--board-bg); transform:translateY(-3px); }
+
+/* ---------- FOOTER ---------- */
+footer{ background:#5a1d22; color:#e3d3bc; padding:84px 0 46px; margin-top:56px; clip-path:polygon(0.0% 9px, 4.2% 2px, 8.3% 11px, 12.5% 4px, 16.7% 10px, 20.8% 1px, 25.0% 8px, 29.2% 5px, 33.3% 12px, 37.5% 3px, 41.7% 9px, 45.8% 6px, 50.0% 11px, 54.2% 2px, 58.3% 7px, 62.5% 10px, 66.7% 3px, 70.8% 9px, 75.0% 5px, 79.2% 11px, 83.3% 2px, 87.5% 8px, 91.7% 4px, 95.8% 10px, 100.0% 1px, 100% 100%, 0 100%); font-size:1rem; }
+footer strong{ color:#e5e3da; font-family:var(--serif); font-weight:600; }
+footer .tools{ font-family:var(--mono); }
+.tool-pill{ background:transparent; border:1.5px dashed rgba(229,227,218,.55); color:#e5e3da; border-radius:4px; padding:6px 14px; }
+
+/* ---------- MOBILE ---------- */
+@media (max-width:640px){
+  nav.site-nav .wrap{ padding:8px 16px; gap:6px; }
+  .nav-name{ font-size:2.1rem; }
+  .nav-right{ width:100%; justify-content:space-between; gap:8px; flex-wrap:nowrap; }
+  .nav-links{ overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
+  .nav-links::-webkit-scrollbar{ display:none; }
+  .nav-links a{ white-space:nowrap; padding:6px 10px; font-size:.95rem; }
+  .theme-switch{ flex:none; }
+  .theme-switch button{ padding:5px 10px; font-size:.9rem; }
+  .wrap{ padding:0 20px; }
+  .hero{ padding-top:44px; }
+  .hero-stat{ min-width:0; flex:1 1 130px; }
+}
+
+.ic{ fill:none; stroke:#f1eee5; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+.ic .acc{ fill:var(--ic); } .ic .accs{ stroke:var(--ic); } .ic .dk{ fill:#29100c; } .ic .dot{ fill:#f1eee5; }
+.ic .acc, .ic .dk, .ic .dot{ stroke:#f1eee5; } .ic g.acc, .ic g.dot{ stroke:none; }
+</style>
 </head>
-<body>
+<body id="top">
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="nav-name" href="index.html">Verine Tirta Hayatma</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">All projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-btn="dark" aria-pressed="true">&#9790; Dark</button>
+        <button type="button" data-theme-btn="light" aria-pressed="false">&#9728; Light</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
 
 <div class="hero">
   <div class="wrap">
+    <div class="hero-cover" style="--a:#6b5a22;--ic:#a9c0cb" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64"><circle class="acc" cx="32" cy="32" r="13"/><path d="M32 7 V13 M32 51 V57 M7 32 H13 M51 32 H57 M14.3 14.3 L18.6 18.6 M49.7 14.3 L45.4 18.6 M14.3 49.7 L18.6 45.4 M49.7 49.7 L45.4 45.4"/><path class="dk" d="M32 25 C36 30 38 33 38 36 A6 6 0 0 1 26 36 C26 33 28 30 32 25 Z"/></svg></div>
     <a class="back-link" href="index.html">← Back to portfolio</a>
-    <div class="eyebrow-tag">Leadership · Marketing &amp; Public Relations · Oct 2025 – Present</div>
+    <div class="eyebrow-tag">Leadership · Marketing &amp; Public Relations · Oct 2025 to Present</div>
     <h1>Bringing clean water closer to Desa Seo and SMK Binauni</h1>
     <p class="sub">As Director of Marketing &amp; Public Relations at Solar Chapter USA, I lead the storytelling and outreach behind a project working to expand clean water access for Desa Seo village and SMK Binauni school in Indonesia.</p>
     <div class="hero-stat-row">
@@ -109,7 +255,7 @@
       <div class="card">
         <h3 style="font-size:1.1rem; margin-bottom:14px;">What I do</h3>
         <p>I analyze campaign data to identify engagement trends and improve marketing performance, direct digital communications to support organizational initiatives and stakeholder engagement, and coordinate marketing projects with leadership to keep messaging consistent across teams.</p>
-        <p>Day to day, that means building out a content strategy across Reels, carousels, donation captions, and day-in-the-life posts — and making sure Solar Chapter's voice stays collaborative and community-centered rather than reading like a typical charity ask.</p>
+        <p>Day to day, that means building out a content strategy across Reels, carousels, donation captions, and day-in-the-life posts, and making sure Solar Chapter's voice stays collaborative and community-centered rather than reading like a typical charity ask.</p>
         <ul class="fact-list">
           <li><span>Organization</span><span>Solar Chapter USA</span></li>
           <li><span>Role</span><span>Director of Marketing &amp; Public Relations</span></li>
@@ -119,9 +265,10 @@
       </div>
       <div class="card" style="background: linear-gradient(160deg, var(--pale-teal), #f2fbfa); border:1px dashed var(--teal);">
         <h3 style="font-size:1.05rem; color:#0f5a52; margin-bottom:10px;">Why this one matters</h3>
-        <p style="color:var(--ink-soft); font-size:0.98rem;">This is the project on my resume that feels the most personal — it's not just marketing metrics, it's clean water getting closer to a real village and a real school. Every post is an attempt to make that feel just as real to someone scrolling past it.</p>
+        <p style="color:var(--ink-soft); font-size:0.98rem;">This is the project on my resume that feels the most personal. It's not just marketing metrics, it's clean water getting closer to a real village and a real school. Every post is an attempt to make that feel just as real to someone scrolling past it.</p>
       </div>
     </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
   </div>
 </section>
 
@@ -130,16 +277,16 @@
     <div class="section-head">
       <div class="kicker">Campaign Highlights</div>
       <h2>Building a voice for the campaign</h2>
-      <p>The content strategy leans on a mix of formats and a deliberately un-charity-like tone — plus a real-world fundraiser to back it up.</p>
+      <p>The content strategy leans on a mix of formats and a deliberately un-charity-like tone, plus a real-world fundraiser to back it up.</p>
     </div>
     <div class="rec-grid">
       <div class="rec-card">
         <h4>Multi-format content</h4>
-        <p>Reels, carousels, donation captions, and day-in-the-life posts, each suited to a different part of the story — from quick awareness to deeper context.</p>
+        <p>Reels, carousels, donation captions, and day-in-the-life posts, each suited to a different part of the story, from quick awareness to deeper context.</p>
       </div>
       <div class="rec-card">
         <h4>A collaborative brand voice</h4>
-        <p>Refined Solar Chapter's tone to feel collaborative rather than charitable — casual, punchy, and centered on Desa Seo itself rather than the donor.</p>
+        <p>Refined Solar Chapter's tone to feel collaborative rather than charitable: casual, punchy, and centered on Desa Seo itself rather than the donor.</p>
       </div>
       <div class="rec-card">
         <h4>Solar Steps: Hike for Desa Seo</h4>
@@ -153,6 +300,7 @@
       <span class="skill-tag">Campaign Analytics</span>
       <span class="skill-tag">Stakeholder Engagement</span>
     </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
   </div>
 </section>
 
@@ -161,7 +309,7 @@
     <div class="section-head">
       <div class="kicker">Biggest Event</div>
       <h2>Hike for Desa Seo</h2>
-      <p>Our biggest event to date — a fundraising hike held in solidarity with those who have hard access to clean water. Held April 18th, 2026, it turned the campaign from a feed people scroll past into something they showed up for in person.</p>
+      <p>Our biggest event to date, a fundraising hike held in solidarity with those who have hard access to clean water. Held April 18th, 2026, it turned the campaign from a feed people scroll past into something they showed up for in person.</p>
     </div>
     <div class="photo-grid">
       <div class="photo-card">
@@ -175,7 +323,7 @@
         <img src="hike-officers-photo.jpg" alt="Photo of the Solar Chapter officers who organized the Hike for Desa Seo event">
         <div class="cap">
           <h4>The team behind it</h4>
-          <p>Our officers — behind everything that made this event come together and succeed.</p>
+          <p>Our officers, behind everything that made this event come together and succeed.</p>
         </div>
       </div>
     </div>
@@ -184,6 +332,7 @@
         <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DWpvqeSGB-j/" data-instgrm-version="14" style="margin:0; width:100%;"></blockquote>
       </div>
     </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
   </div>
 </section>
 
@@ -192,7 +341,7 @@
     <div class="section-head">
       <div class="kicker">The Content</div>
       <h2>See the actual posts</h2>
-      <p>Embedded live from Instagram — click through for the full post.</p>
+      <p>Embedded live from Instagram, click through for the full post.</p>
     </div>
     <div class="embed-grid">
       <div class="embed-card">
@@ -204,19 +353,28 @@
     </div>
     <div class="callout">
       <div class="big">A cause worth telling well</div>
-      <p>Getting clean water closer to Desa Seo and SMK Binauni only works if enough people care to support it — that's the job this content is doing.</p>
+      <p>Getting clean water closer to Desa Seo and SMK Binauni only works if enough people care to support it. That's the job this content is doing.</p>
     </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div><strong>Solar Chapter USA</strong> — Director of Marketing &amp; Public Relations</div>
+    <div><strong>Solar Chapter USA</strong>: Director of Marketing &amp; Public Relations</div>
     <div class="tools">Content Strategy · Campaign Analytics · Public Relations</div>
   </div>
 </footer>
 
 <script async src="//www.instagram.com/embed.js"></script>
 
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('[data-theme-btn]');
+  function paint(){ var m=root.getAttribute('data-theme'); btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme-btn')===m ? 'true':'false'); }); }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ var m=b.getAttribute('data-theme-btn'); root.setAttribute('data-theme',m); try{localStorage.setItem('theme',m)}catch(e){} paint(); }); });
+  paint();
+})();
+</script>
 </body>
 </html>

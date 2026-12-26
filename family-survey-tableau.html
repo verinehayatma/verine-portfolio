@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var t="dark";try{t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Family Survey Data — Tableau Analysis</title>
+<title>Family Survey Data: Tableau Analysis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 <style>
   :root{
@@ -86,15 +88,159 @@
   footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center; }
   footer strong{ color:white; }
 </style>
+<style>
+/* ===================== SCRAPBOOK CASE STUDY THEME ===================== */
+:root{
+  --board-bg:#29100c; --board-ink:#e5e3da; --board-soft:#c4beae; --board-line:#4a2a24; --board-accent:#bfb065;
+  --nav-bg:rgba(41,16,12,.92); --sheet:#efece2; --shadow:0 12px 24px rgba(0,0,0,.38);
+  --mono:'Courier Prime','Courier New',monospace; --hand:'Reenie Beanie',cursive; --serif:'Fraunces',Georgia,serif;
+  color-scheme:dark;
+  /* old variable names remapped to the new palette */
+  --navy:var(--board-ink); --deep-blue:var(--board-ink); --blue:var(--board-accent); --sky:var(--board-accent);
+  --paper:var(--board-bg); --ink:var(--board-ink); --ink-soft:var(--board-soft); --line:var(--board-line);
+  --pale-blue:#f0ddd8; --ember:#8a7a22; --ember-soft:#ebe3b5;
+  --green:#5f8798; --green-soft:#d3e0e7; --green-dark:#2d4a57;
+  --gold:#a8902a; --gold-soft:#ebe3b5; --gold-dark:#4f4208;
+  --emerald:#5f8798; --emerald-dark:#2d4a57; --emerald-soft:#d3e0e7; --lime:#bfb065; --lime-soft:#ebe3b5;
+  --teal:#5f8798; --deep-teal:#2d4a57; --pale-teal:#d3e0e7; --sun:#bfb065; --sun-soft:#ebe3b5;
+  --purple:#7a2c33; --deep-purple:#5a1d22; --lilac:#bfb065; --pale-purple:#f0ddd8; --pink:#7a2c33; --pink-soft:#f0ddd8;
+  --radius:6px;
+}
+:root[data-theme="light"]{
+  --board-bg:#e5e3da; --board-ink:#29100c; --board-soft:#5c4a43; --board-line:#cfcabb; --board-accent:#6b5d18;
+  --nav-bg:rgba(229,227,218,.92); --sheet:#f4f1e8; --shadow:0 10px 22px rgba(41,16,12,.2); color-scheme:light;
+}
+html{ scroll-padding-top:76px; overflow-x:clip; }
+body{ background:var(--board-bg); color:var(--board-ink); font-family:'DM Sans',-apple-system,sans-serif; font-size:17px; line-height:1.65; overflow-x:clip; }
+body::after{ content:""; position:fixed; inset:0; pointer-events:none; z-index:60; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.07; }
+:root[data-theme="light"] body::after{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.06; }
+h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; }
+.hero-stat .num,.callout .big,.stat-card .num,.persona-card .val,.flow-step::before{ font-family:var(--serif); font-weight:600; }
+.tl-item .wk{ font-family:var(--mono); }
+
+/* ---------- NAV ---------- */
+nav.site-nav{ position:sticky; top:0; background:var(--nav-bg); backdrop-filter:blur(8px); border-bottom:2px dashed var(--board-line); z-index:70; }
+nav.site-nav .wrap{ display:flex; justify-content:space-between; align-items:center; padding:12px 32px; gap:16px; flex-wrap:wrap; }
+.nav-name{ font-family:var(--hand); font-weight:400; font-size:2.5rem; line-height:1; color:var(--board-ink); letter-spacing:.01em; }
+.nav-right{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.nav-links{ display:flex; gap:6px; flex-wrap:wrap; }
+.nav-links a{ font-weight:600; font-size:1rem; padding:7px 16px; border-radius:999px; color:var(--board-soft); }
+.nav-links a:hover{ background:var(--board-accent); color:var(--board-bg); }
+.theme-switch{ display:inline-flex; border:2px solid #66505b; border-radius:999px; padding:3px; background:rgba(127,127,127,.12); }
+.theme-switch button{ font:inherit; font-weight:700; font-size:.95rem; color:var(--board-soft); background:transparent; border:0; border-radius:999px; padding:6px 14px; cursor:pointer; }
+.theme-switch button[aria-pressed="true"]{ background:var(--board-ink); color:var(--board-bg); }
+.theme-switch button:focus-visible{ outline:2px solid var(--board-accent); outline-offset:2px; }
+
+/* ---------- HERO ---------- */
+.hero{ background:none; color:var(--board-ink); padding:64px 0 0; overflow-x:clip; overflow-y:visible; position:relative; }
+.hero::after{ content:""; display:block; position:relative; right:auto; bottom:auto; width:104%; margin-left:-2%; height:34px; margin-top:64px; border-radius:0; transform:rotate(-.5deg);
+  background-color:#6e2229; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Crect x='5' y='0' width='15' height='12' rx='3' fill='%23e5e3da'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Crect x='5' y='0' width='15' height='12' rx='3' fill='%23e5e3da'/%3E%3C/svg%3E"); background-repeat:repeat-x,repeat-x; background-position:center 5px,center calc(100% - 5px); box-shadow:0 8px 16px rgba(0,0,0,.25); }
+.hero .wrap{ position:relative; }
+.back-link{ font-family:var(--mono); font-weight:700; font-size:1rem; color:var(--board-ink); border:2px dashed var(--board-soft); border-radius:999px; padding:7px 18px; margin-bottom:30px; text-decoration:none; transition:background .15s ease; }
+.back-link:hover{ background:var(--board-ink); color:var(--board-bg); }
+.eyebrow-tag{ display:table; background:#bfb065; color:#29100c; border:0; border-radius:3px; font-family:var(--mono); font-weight:700; font-size:.98rem; padding:6px 16px; transform:rotate(-1.4deg); margin-bottom:26px; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+.hero h1{ color:var(--board-ink); font-family:var(--serif); font-weight:600; font-size:clamp(2.3rem,5.2vw,3.9rem); line-height:1.05; letter-spacing:-.02em; max-width:21ch; }
+.hero .sub{ color:var(--board-soft); font-size:1.18rem; max-width:58ch; margin-top:22px; }
+.hero-stat-row{ gap:22px; margin-top:46px; }
+.hero-stat{ background:var(--sheet); border:0; border-radius:4px; padding:20px 24px 16px; min-width:150px; box-shadow:var(--shadow); position:relative; --navy:#29100c; --ink:#29100c; --ink-soft:#5c4a43; }
+.hero-stat:nth-child(odd){ transform:rotate(-1.4deg); } .hero-stat:nth-child(even){ transform:rotate(1.1deg); }
+.hero-stat .num{ color:#7a2c33; font-size:1.85rem; line-height:1.1; }
+.hero-stat .lbl{ color:#5c4a43; font-family:var(--mono); font-size:.95rem; }
+.hero-cover{ position:absolute; right:32px; top:-6px; width:190px; height:190px; transform:rotate(4deg); border:7px solid var(--sheet); border-radius:3px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; background-color:var(--a); background-image:radial-gradient(rgba(241,238,229,.16) 1.6px,transparent 1.8px); background-size:18px 18px; }
+.hero-cover::before{ content:""; position:absolute; top:-18px; left:50%; width:92px; height:28px; margin-left:-46px; transform:rotate(-3deg); background:rgba(191,176,101,.9); box-shadow:0 1px 2px rgba(0,0,0,.2); }
+.hero-cover svg{ width:118px; height:118px; filter:drop-shadow(0 4px 0 rgba(41,16,12,.35)); }
+@media (max-width:980px){ .hero-cover{ display:none; } }
+
+/* ---------- SECTIONS ---------- */
+section{ padding:64px 0 22px; border-bottom:0; }
+.kicker{ display:inline-block; background:var(--board-ink); color:var(--board-bg); font-family:var(--mono); font-weight:700; font-size:.95rem; padding:5px 14px; border-radius:3px; transform:rotate(-1.4deg); margin-bottom:16px; }
+.section-head h2{ color:var(--board-ink); font-size:clamp(2rem,4.2vw,3rem); letter-spacing:-.015em; line-height:1.08; }
+.section-head p{ color:var(--board-soft); font-size:1.1rem; }
+
+/* ---------- PAPER CARDS ---------- */
+.card,.chart-card,.test-card,.flow-step,.rec-card,.round-card,.persona-card,.method-card,.seg-card,.force,.stat-card,.tl-item,.embed-card,.photo-card,.viz-frame-card,.tracker-card{
+  --navy:#29100c; --deep-blue:#5a1d22; --blue:#7a2c33; --sky:#bfb065; --ink:#29100c; --ink-soft:#5c4a43; --line:rgba(41,16,12,.2);
+  background:var(--sheet); color:#29100c; border-radius:4px; box-shadow:var(--shadow); position:relative;
+}
+.card,.chart-card,.test-card,.persona-card,.stat-card,.seg-card,.tracker-card{ border-color:rgba(41,16,12,.12); }
+.card::after,.chart-card::after,.test-card::after,.persona-card::after,.stat-card::after,.seg-card::after,.tracker-card::after{
+  content:""; position:absolute; top:-12px; left:50%; width:86px; height:26px; margin-left:-43px; transform:rotate(-2.5deg); background:rgba(191,176,101,.88); box-shadow:0 1px 2px rgba(0,0,0,.2); pointer-events:none; z-index:2; }
+.card:nth-child(even)::after,.chart-card:nth-child(even)::after,.test-card:nth-child(even)::after,.persona-card:nth-child(even)::after,.stat-card:nth-child(even)::after,.seg-card:nth-child(even)::after{ background:rgba(169,192,203,.92); transform:rotate(2.5deg); }
+.rec-card:nth-child(odd),.round-card:nth-child(odd),.persona-card:nth-child(odd),.stat-card:nth-child(odd),.tl-item:nth-child(odd),.test-card:nth-child(odd){ transform:rotate(-.5deg); }
+.rec-card:nth-child(even),.round-card:nth-child(even),.persona-card:nth-child(even),.stat-card:nth-child(even),.tl-item:nth-child(even),.test-card:nth-child(even){ transform:rotate(.4deg); }
+.chart-card h3,.card h3,.test-card h3{ font-family:var(--serif); }
+.badge,.pill,.level,.sample-badge,.tool-pill,.skill-tag,.tracker th,.flow-step .tag,.pval span{ font-family:var(--mono); }
+.badge,.level,.pill,.sample-badge{ border-radius:3px; }
+.callout{ background:#5a1d22; color:#e5e3da; border-radius:4px; box-shadow:var(--shadow); }
+.callout .big{ color:#bfb065; }
+.callout p{ color:#e3d3bc; }
+.flow-arrow{ color:var(--board-soft); }
+.photo-card img{ border-radius:0; }
+.chart-card img{ border:0; border-radius:2px; }
+.tracker th{ border-radius:0; }
+.skill-tag{ background:var(--sheet); color:#29100c; border:1.5px dashed rgba(41,16,12,.45); border-radius:4px; font-weight:700; }
+.btn{ background:#7a2c33; color:#efece2; border-radius:4px; font-family:var(--mono); border:2px solid #efece2; text-decoration:none; }
+.btn:hover{ background:#29100c; }
+.viz-frame-card iframe{ border-radius:2px; }
+
+/* ---------- BACK TO TOP ---------- */
+.to-top{ display:flex; justify-content:flex-end; margin-top:36px; }
+.to-top a{ display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-weight:700; font-size:1rem; padding:10px 20px; border-radius:999px; border:2px solid var(--board-soft); color:var(--board-soft); text-decoration:none; transition:background .15s ease,color .15s ease,transform .15s ease; }
+.to-top a:hover{ background:var(--board-accent); border-color:var(--board-accent); color:var(--board-bg); transform:translateY(-3px); }
+
+/* ---------- FOOTER ---------- */
+footer{ background:#5a1d22; color:#e3d3bc; padding:84px 0 46px; margin-top:56px; clip-path:polygon(0.0% 9px, 4.2% 2px, 8.3% 11px, 12.5% 4px, 16.7% 10px, 20.8% 1px, 25.0% 8px, 29.2% 5px, 33.3% 12px, 37.5% 3px, 41.7% 9px, 45.8% 6px, 50.0% 11px, 54.2% 2px, 58.3% 7px, 62.5% 10px, 66.7% 3px, 70.8% 9px, 75.0% 5px, 79.2% 11px, 83.3% 2px, 87.5% 8px, 91.7% 4px, 95.8% 10px, 100.0% 1px, 100% 100%, 0 100%); font-size:1rem; }
+footer strong{ color:#e5e3da; font-family:var(--serif); font-weight:600; }
+footer .tools{ font-family:var(--mono); }
+.tool-pill{ background:transparent; border:1.5px dashed rgba(229,227,218,.55); color:#e5e3da; border-radius:4px; padding:6px 14px; }
+
+/* ---------- MOBILE ---------- */
+@media (max-width:640px){
+  nav.site-nav .wrap{ padding:8px 16px; gap:6px; }
+  .nav-name{ font-size:2.1rem; }
+  .nav-right{ width:100%; justify-content:space-between; gap:8px; flex-wrap:nowrap; }
+  .nav-links{ overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
+  .nav-links::-webkit-scrollbar{ display:none; }
+  .nav-links a{ white-space:nowrap; padding:6px 10px; font-size:.95rem; }
+  .theme-switch{ flex:none; }
+  .theme-switch button{ padding:5px 10px; font-size:.9rem; }
+  .wrap{ padding:0 20px; }
+  .hero{ padding-top:44px; }
+  .hero-stat{ min-width:0; flex:1 1 130px; }
+}
+
+.ic{ fill:none; stroke:#f1eee5; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+.ic .acc{ fill:var(--ic); } .ic .accs{ stroke:var(--ic); } .ic .dk{ fill:#29100c; } .ic .dot{ fill:#f1eee5; }
+.ic .acc, .ic .dk, .ic .dot{ stroke:#f1eee5; } .ic g.acc, .ic g.dot{ stroke:none; }
+</style>
 </head>
-<body>
+<body id="top">
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="nav-name" href="index.html">Verine Tirta Hayatma</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">All projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-btn="dark" aria-pressed="true">&#9790; Dark</button>
+        <button type="button" data-theme-btn="light" aria-pressed="false">&#9728; Light</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
 
 <div class="hero">
   <div class="wrap">
+    <div class="hero-cover" style="--a:#53461c;--ic:#bfb065" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64"><rect x="4" y="6" width="56" height="50" rx="5"/><path d="M10 14 H28"/><circle cx="22" cy="34" r="12"/><path class="acc" d="M22 34 V22 A12 12 0 0 1 34 34 Z"/><rect class="acc" x="40" y="40" width="5" height="10"/><rect class="acc" x="47" y="32" width="5" height="18"/><rect class="acc" x="54" y="24" width="4" height="26"/></svg></div>
     <a class="back-link" href="index.html">← Back to portfolio</a>
-    <div class="eyebrow-tag">Data Visualization · Sept 2025 – Dec 2025</div>
+    <div class="eyebrow-tag">Data Visualization · Sept 2025 to Dec 2025</div>
     <h1>Turning 7,000+ survey responses into a dashboard leadership could actually use</h1>
-    <p class="sub">A Tableau dashboard and story built from Edmonds School District family survey data — designed to surface key performance indicators clearly enough for stakeholders to act on.</p>
+    <p class="sub">A Tableau dashboard and story built from Edmonds School District family survey data, designed to surface key performance indicators clearly enough for stakeholders to act on.</p>
     <div class="hero-stat-row">
       <div class="hero-stat"><div class="num">7,000+</div><div class="lbl">survey responses analyzed</div></div>
       <div class="hero-stat"><div class="num">Tableau</div><div class="lbl">dashboard &amp; story format</div></div>
@@ -110,13 +256,13 @@
     <div class="section-head">
       <div class="kicker">Project Overview</div>
       <h2>From raw survey exports to a stakeholder-ready story</h2>
-      <p>The Edmonds School District family survey generated a large, messy dataset — the kind that's easy to misread if it isn't cleaned and structured carefully before it reaches a dashboard.</p>
+      <p>The Edmonds School District family survey generated a large, messy dataset, the kind that's easy to misread if it isn't cleaned and structured carefully before it reaches a dashboard.</p>
     </div>
     <div class="about-grid">
       <div class="card">
         <h3 style="font-size:1.1rem; margin-bottom:14px;">What I did</h3>
-        <p>I designed Tableau dashboards from over 7,000 family survey responses to visualize key performance indicators for the district. Before any visualization work, I cleaned and validated the dataset to improve reporting accuracy and analytical reliability — catching inconsistencies that would have skewed the KPIs if left unaddressed.</p>
-        <p>The final deliverable was a Tableau story: a guided sequence of dashboards presenting the findings in a format built for stakeholder decision-making rather than raw data exploration. Among the KPIs it surfaced, family awareness of bullying policies and reporting channels stood out as a metric the district could track and act on directly — turning a single survey question into an ongoing measure of how well school-to-home communication is working.</p>
+        <p>I designed Tableau dashboards from over 7,000 family survey responses to visualize key performance indicators for the district. Before any visualization work, I cleaned and validated the dataset to improve reporting accuracy and analytical reliability, catching inconsistencies that would have skewed the KPIs if left unaddressed.</p>
+        <p>The final deliverable was a Tableau story: a guided sequence of dashboards presenting the findings in a format built for stakeholder decision-making rather than raw data exploration. Among the KPIs it surfaced, family awareness of bullying policies and reporting channels stood out as a metric the district could track and act on directly, turning a single survey question into an ongoing measure of how well school-to-home communication is working.</p>
         <ul class="fact-list">
           <li><span>Data source</span><span>7,000+ family survey responses</span></li>
           <li><span>Tools</span><span>Tableau, data cleaning &amp; validation</span></li>
@@ -125,13 +271,14 @@
       </div>
       <div class="card" style="background: linear-gradient(160deg, var(--pale-blue), #f4f8ff); border:1px dashed var(--blue);">
         <h3 style="font-size:1.05rem; color:var(--deep-blue); margin-bottom:10px;">Why it mattered</h3>
-        <p style="color:var(--ink-soft); font-size:0.98rem;">Bullying awareness was one of the key indicators buried in the survey data. Surfacing it clearly gave the district a way to see how aware families actually were of bullying policies and reporting channels — not just anecdotally, but as a trackable number. That visibility supports two things at once: it gives the district a baseline to measure whether future outreach efforts are actually improving awareness, and it strengthens the broader communication loop between school and home, since the same dashboard reflects how well families feel informed overall. In that sense, the KPI isn't just a metric — it's a feedback signal the district can act on.</p>
+        <p style="color:var(--ink-soft); font-size:0.98rem;">Bullying awareness was one of the key indicators buried in the survey data. Surfacing it clearly gave the district a way to see how aware families actually were of bullying policies and reporting channels, not just anecdotally, but as a trackable number. That visibility supports two things at once: it gives the district a baseline to measure whether future outreach efforts are actually improving awareness, and it strengthens the broader communication loop between school and home, since the same dashboard reflects how well families feel informed overall. In that sense, the KPI isn't just a metric, it's a feedback signal the district can act on.</p>
       </div>
     </div>
     <div class="callout">
       <div class="big">48% vs. 15%</div>
-      <p>Agreement on bullying-policy awareness ranged from 48% at the highest-scoring school to just 15% at the lowest — turning a vague sense of "some schools communicate better" into a specific, trackable gap.</p>
+      <p>Agreement on bullying-policy awareness ranged from 48% at the highest-scoring school to just 15% at the lowest, turning a vague sense of "some schools communicate better" into a specific, trackable gap.</p>
     </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
   </div>
 </section>
 
@@ -140,13 +287,14 @@
     <div class="section-head">
       <div class="kicker">Key Finding</div>
       <h2>Awareness of bullying policy varies more than the district might expect</h2>
-      <p>Across the roughly 30 schools surveyed, agreement that students and families are aware of bullying policies and reporting channels was inconsistent — and at most schools, "disagree" was the largest single response.</p>
+      <p>Across the roughly 30 schools surveyed, agreement that students and families are aware of bullying policies and reporting channels was inconsistent, and at most schools, "disagree" was the largest single response.</p>
     </div>
     <div class="chart-card">
       <h3>Bullying-policy awareness: best vs. worst vs. district average</h3>
       <p class="note">Scriber Lake High led the district; Edmonds Heights K-12 trailed it by more than 30 percentage points.</p>
       <div class="chart-box"><canvas id="awarenessChart"></canvas></div>
     </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
   </div>
 </section>
 
@@ -155,7 +303,7 @@
     <div class="section-head">
       <div class="kicker">The Dashboard</div>
       <h2>Explore the live story below</h2>
-      <p>This is the actual published Tableau workbook — fully interactive, embedded directly from Tableau Public.</p>
+      <p>This is the actual published Tableau workbook, fully interactive, embedded directly from Tableau Public.</p>
     </div>
     <div class="viz-frame-card">
       <iframe src="https://public.tableau.com/views/EdmondsSchoolDistrict_17642002365660/Story1?:showVizHome=no&:embed=true" allowfullscreen></iframe>
@@ -164,6 +312,7 @@
         <a class="btn" style="padding:9px 18px; font-size:0.92rem;" href="https://public.tableau.com/app/profile/verine.hayatma/viz/EdmondsSchoolDistrict_17642002365660/Story1" target="_blank" rel="noopener">Open on Tableau Public ↗</a>
       </div>
     </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
   </div>
 </section>
 
@@ -187,29 +336,30 @@
         <p>Built the dashboards as a guided Tableau story so stakeholders could follow the findings without needing to explore raw data themselves.</p>
       </div>
     </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div><strong>Family Survey Data — Tableau Analysis</strong></div>
+    <div><strong>Family Survey Data: Tableau Analysis</strong></div>
     <div class="tools">Tableau · Data Cleaning · Dashboard Design</div>
   </div>
 </footer>
 
 <script>
-  Chart.defaults.font.family = "'Manrope', sans-serif";
-  Chart.defaults.color = '#4a5570';
-  const fontBase = { family: "'Manrope', sans-serif", size: 13 };
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.color = '#5c4a43';
+  const fontBase = { family: "'DM Sans', sans-serif", size: 13 };
 
   new Chart(document.getElementById('awarenessChart'), {
     type: 'bar',
     data: {
       labels: ['Scriber Lake High\n(highest)', 'District average', 'Edmonds Heights K-12\n(lowest)'],
       datasets: [
-        { label: 'Agree', data: [48, 31, 15], backgroundColor: '#2f6fed', stack: 's' },
-        { label: 'Neither agree nor disagree', data: [17, 15, 9], backgroundColor: '#b7dcff', stack: 's' },
-        { label: 'Disagree', data: [35, 54, 76], backgroundColor: '#e8703a', stack: 's' }
+        { label: 'Agree', data: [48, 31, 15], backgroundColor: '#7a2c33', stack: 's' },
+        { label: 'Neither agree nor disagree', data: [17, 15, 9], backgroundColor: '#d8d2bd', stack: 's' },
+        { label: 'Disagree', data: [35, 54, 76], backgroundColor: '#5f8798', stack: 's' }
       ]
     },
     options: {
@@ -217,12 +367,20 @@
       responsive: true, maintainAspectRatio: false,
       plugins: { legend: { position: 'bottom', labels: { boxWidth: 14, font: fontBase, padding: 16 } } },
       scales: {
-        x: { stacked: true, max: 100, grid: { color: '#eaf0fb' }, ticks: { font: fontBase, callback: v => v + '%' } },
+        x: { stacked: true, max: 100, grid: { color: 'rgba(41,16,12,0.10)' }, ticks: { font: fontBase, callback: v => v + '%' } },
         y: { stacked: true, grid: { display: false }, ticks: { font: fontBase } }
       }
     }
   });
 </script>
 
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('[data-theme-btn]');
+  function paint(){ var m=root.getAttribute('data-theme'); btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme-btn')===m ? 'true':'false'); }); }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ var m=b.getAttribute('data-theme-btn'); root.setAttribute('data-theme',m); try{localStorage.setItem('theme',m)}catch(e){} paint(); }); });
+  paint();
+})();
+</script>
 </body>
 </html>

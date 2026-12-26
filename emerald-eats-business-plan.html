@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){var t="dark";try{t=localStorage.getItem("theme")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmeraldEats Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy: #10233f; --deep-blue: #16376b; --blue: #2f6fed; --sky: #8fc6ff;
+    --pale-blue: #eaf2ff; --paper: #f7f9fd;
+    --emerald: #0b7a55; --emerald-dark: #064b35; --emerald-soft: #d9f4e7;
+    --lime: #c6f25a; --lime-soft: #f1fbd2;
+    --ink: #142033; --ink-soft: #4a5570; --line: #d8e3f7; --radius: 14px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{ margin:0; background: var(--paper); color: var(--ink); font-family:'Manrope', -apple-system, sans-serif; font-size:16px; line-height:1.6; }
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; color: var(--navy); margin:0; line-height:1.15; }
+  p{ margin:0 0 1em 0; font-size:1rem; }
+  a{ color: var(--blue); }
+  .wrap{ max-width: 1080px; margin:0 auto; padding:0 32px; }
+
+  .hero{
+    background: radial-gradient(ellipse 900px 500px at 15% -10%, #0b7a55 0%, var(--navy) 55%, #0b1a30 100%);
+    color: white; padding: 90px 0 70px; position: relative; overflow:hidden;
+  }
+  .hero::after{ content:""; position:absolute; right:-120px; bottom:-160px; width:420px; height:420px; border-radius:50%; background: radial-gradient(circle, rgba(198,242,90,0.35), transparent 70%); }
+  .back-link{ display:inline-flex; align-items:center; gap:8px; color:#c7d8f5; font-weight:600; font-size:0.95rem; margin-bottom:26px; text-decoration:none; }
+  .back-link:hover{ color:white; }
+  .eyebrow-tag{ display:inline-flex; align-items:center; gap:8px; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); padding:7px 14px; border-radius:999px; font-size:0.9rem; color: var(--lime); margin-bottom:28px; }
+  .hero h1{ color:white; font-size: clamp(2.1rem, 4.6vw, 3.1rem); max-width: 20ch; letter-spacing:-0.01em; }
+  .hero .sub{ color:#c7d8f5; font-size:1.15rem; max-width:60ch; margin-top:22px; }
+  .hero-stat-row{ display:flex; flex-wrap:wrap; gap:14px; margin-top:40px; }
+  .hero-stat{ background: rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding:18px 22px; min-width:150px; }
+  .hero-stat .num{ font-family:'Space Grotesk', sans-serif; font-size:1.8rem; color: var(--lime); font-weight:700; }
+  .hero-stat .lbl{ font-size:0.9rem; color:#b9cbee; margin-top:4px; }
+
+  section{ padding: 68px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .kicker{ color: var(--emerald); font-weight:700; font-size:1rem; margin-bottom:10px; }
+  .section-head{ max-width:66ch; margin-bottom:36px; }
+  .section-head h2{ font-size: clamp(1.5rem, 3vw, 2.05rem); }
+  .section-head p{ color: var(--ink-soft); margin-top:12px; font-size:1.06rem; }
+
+  .card{ background:white; border:1px solid var(--line); border-radius: var(--radius); padding:28px; }
+  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap:28px; }
+  @media (max-width: 820px){ .about-grid{ grid-template-columns:1fr; } }
+  .fact-list{ list-style:none; padding:0; margin:14px 0 0 0; }
+  .fact-list li{ display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid var(--line); font-size:0.98rem; }
+  .fact-list li:first-child{ border-top:none; }
+  .fact-list span:first-child{ color: var(--ink-soft); }
+  .fact-list span:last-child{ font-weight:600; color: var(--navy); text-align:right; }
+
+  .callout{ background: var(--navy); color:white; border-radius: var(--radius); padding:26px 30px; display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-top:32px; }
+  .callout .big{ font-family:'Space Grotesk', sans-serif; font-size:2rem; color: var(--lime); font-weight:700; max-width: 16ch; }
+  .callout p{ margin:0; color:#cfe0fb; max-width:50ch; font-size:1rem; }
+
+  .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap:22px; }
+  @media (max-width: 820px){ .two-col{ grid-template-columns:1fr; } }
+  .seg-card{ background:white; border:1px solid var(--line); border-radius: var(--radius); padding:26px; border-top:4px solid var(--emerald); }
+  .seg-card h3{ font-size:1.1rem; margin-bottom:12px; }
+  .seg-card ul{ margin:0; padding-left:1.1rem; color: var(--ink-soft); font-size:0.97rem; }
+  .seg-card li{ margin-bottom:7px; }
+
+  .force-grid{ display:grid; grid-template-columns: repeat(5, 1fr); gap:14px; margin-top:22px; }
+  @media (max-width: 960px){ .force-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px){ .force-grid{ grid-template-columns: 1fr; } }
+  .force{ background:white; border:1px solid var(--line); border-radius: var(--radius); padding:18px; }
+  .force h4{ font-size:0.92rem; margin-bottom:8px; }
+  .level{ display:inline-block; font-size:0.82rem; font-weight:700; padding:3px 10px; border-radius:999px; }
+  .level.low{ background: var(--emerald-soft); color: var(--emerald-dark); }
+  .level.mod{ background: var(--lime-soft); color:#4d6200; }
+  .level.high{ background:#ffe3d2; color:#9a3f10; }
+
+  .stat-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
+  @media (max-width: 760px){ .stat-grid{ grid-template-columns:1fr; } }
+  .stat-card{ background:white; border:1px solid var(--line); border-radius: var(--radius); padding:24px; border-top:4px solid var(--lime); }
+  .stat-card .num{ font-family:'Space Grotesk', sans-serif; font-size:2.1rem; font-weight:700; color: var(--emerald); }
+  .stat-card h4{ font-size:1rem; margin:4px 0 8px; }
+  .stat-card p{ font-size:0.93rem; color: var(--ink-soft); margin:0; }
+
+  .rec-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:20px; margin-top:22px; }
+  @media (max-width: 760px){ .rec-grid{ grid-template-columns:1fr; } }
+  .rec-card{ background:white; border:1px solid var(--line); border-radius: var(--radius); padding:22px; border-top:4px solid var(--blue); }
+  .rec-card h4{ font-size:1rem; margin-bottom:8px; }
+  .rec-card p{ font-size:0.93rem; color: var(--ink-soft); margin:0; }
+
+  .chart-card{ background:white; border:1px solid var(--line); border-radius: var(--radius); padding:26px 26px 14px; }
+  .chart-card h3{ font-size:1.12rem; margin-bottom:4px; }
+  .chart-card .note{ color: var(--ink-soft); font-size:0.95rem; margin-bottom:18px; }
+  .chart-box{ position:relative; height:300px; }
+
+  .timeline{ display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+  @media (max-width: 900px){ .timeline{ grid-template-columns:1fr 1fr; } }
+  @media (max-width: 560px){ .timeline{ grid-template-columns:1fr; } }
+  .tl-item{ background:white; border:1px solid var(--line); border-radius: var(--radius); padding:18px 20px; }
+  .tl-item .wk{ display:inline-block; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:0.82rem; color: var(--emerald-dark); background: var(--lime-soft); padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+  .tl-item h4{ font-size:0.98rem; margin-bottom:6px; }
+  .tl-item p{ font-size:0.9rem; color: var(--ink-soft); margin:0; }
+
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .skill-tag{ background: var(--emerald-soft); color: var(--emerald-dark); font-size:0.85rem; font-weight:700; padding:6px 13px; border-radius:999px; }
+
+  footer{ background: var(--navy); color:#c7d8f5; padding:46px 0; font-size:0.95rem; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center; }
+  footer strong{ color:white; }
+</style>
+<style>
+/* ===================== SCRAPBOOK CASE STUDY THEME ===================== */
+:root{
+  --board-bg:#29100c; --board-ink:#e5e3da; --board-soft:#c4beae; --board-line:#4a2a24; --board-accent:#bfb065;
+  --nav-bg:rgba(41,16,12,.92); --sheet:#efece2; --shadow:0 12px 24px rgba(0,0,0,.38);
+  --mono:'Courier Prime','Courier New',monospace; --hand:'Reenie Beanie',cursive; --serif:'Fraunces',Georgia,serif;
+  color-scheme:dark;
+  /* old variable names remapped to the new palette */
+  --navy:var(--board-ink); --deep-blue:var(--board-ink); --blue:var(--board-accent); --sky:var(--board-accent);
+  --paper:var(--board-bg); --ink:var(--board-ink); --ink-soft:var(--board-soft); --line:var(--board-line);
+  --pale-blue:#f0ddd8; --ember:#8a7a22; --ember-soft:#ebe3b5;
+  --green:#5f8798; --green-soft:#d3e0e7; --green-dark:#2d4a57;
+  --gold:#a8902a; --gold-soft:#ebe3b5; --gold-dark:#4f4208;
+  --emerald:#5f8798; --emerald-dark:#2d4a57; --emerald-soft:#d3e0e7; --lime:#bfb065; --lime-soft:#ebe3b5;
+  --teal:#5f8798; --deep-teal:#2d4a57; --pale-teal:#d3e0e7; --sun:#bfb065; --sun-soft:#ebe3b5;
+  --purple:#7a2c33; --deep-purple:#5a1d22; --lilac:#bfb065; --pale-purple:#f0ddd8; --pink:#7a2c33; --pink-soft:#f0ddd8;
+  --radius:6px;
+}
+:root[data-theme="light"]{
+  --board-bg:#e5e3da; --board-ink:#29100c; --board-soft:#5c4a43; --board-line:#cfcabb; --board-accent:#6b5d18;
+  --nav-bg:rgba(229,227,218,.92); --sheet:#f4f1e8; --shadow:0 10px 22px rgba(41,16,12,.2); color-scheme:light;
+}
+html{ scroll-padding-top:76px; overflow-x:clip; }
+body{ background:var(--board-bg); color:var(--board-ink); font-family:'DM Sans',-apple-system,sans-serif; font-size:17px; line-height:1.65; overflow-x:clip; }
+body::after{ content:""; position:fixed; inset:0; pointer-events:none; z-index:60; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.07; }
+:root[data-theme="light"] body::after{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:.06; }
+h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; }
+.hero-stat .num,.callout .big,.stat-card .num,.persona-card .val,.flow-step::before{ font-family:var(--serif); font-weight:600; }
+.tl-item .wk{ font-family:var(--mono); }
+
+/* ---------- NAV ---------- */
+nav.site-nav{ position:sticky; top:0; background:var(--nav-bg); backdrop-filter:blur(8px); border-bottom:2px dashed var(--board-line); z-index:70; }
+nav.site-nav .wrap{ display:flex; justify-content:space-between; align-items:center; padding:12px 32px; gap:16px; flex-wrap:wrap; }
+.nav-name{ font-family:var(--hand); font-weight:400; font-size:2.5rem; line-height:1; color:var(--board-ink); letter-spacing:.01em; }
+.nav-right{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.nav-links{ display:flex; gap:6px; flex-wrap:wrap; }
+.nav-links a{ font-weight:600; font-size:1rem; padding:7px 16px; border-radius:999px; color:var(--board-soft); }
+.nav-links a:hover{ background:var(--board-accent); color:var(--board-bg); }
+.theme-switch{ display:inline-flex; border:2px solid #66505b; border-radius:999px; padding:3px; background:rgba(127,127,127,.12); }
+.theme-switch button{ font:inherit; font-weight:700; font-size:.95rem; color:var(--board-soft); background:transparent; border:0; border-radius:999px; padding:6px 14px; cursor:pointer; }
+.theme-switch button[aria-pressed="true"]{ background:var(--board-ink); color:var(--board-bg); }
+.theme-switch button:focus-visible{ outline:2px solid var(--board-accent); outline-offset:2px; }
+
+/* ---------- HERO ---------- */
+.hero{ background:none; color:var(--board-ink); padding:64px 0 0; overflow-x:clip; overflow-y:visible; position:relative; }
+.hero::after{ content:""; display:block; position:relative; right:auto; bottom:auto; width:104%; margin-left:-2%; height:34px; margin-top:64px; border-radius:0; transform:rotate(-.5deg);
+  background-color:#6e2229; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Crect x='5' y='0' width='15' height='12' rx='3' fill='%23e5e3da'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12' viewBox='0 0 26 12'%3E%3Crect x='5' y='0' width='15' height='12' rx='3' fill='%23e5e3da'/%3E%3C/svg%3E"); background-repeat:repeat-x,repeat-x; background-position:center 5px,center calc(100% - 5px); box-shadow:0 8px 16px rgba(0,0,0,.25); }
+.hero .wrap{ position:relative; }
+.back-link{ font-family:var(--mono); font-weight:700; font-size:1rem; color:var(--board-ink); border:2px dashed var(--board-soft); border-radius:999px; padding:7px 18px; margin-bottom:30px; text-decoration:none; transition:background .15s ease; }
+.back-link:hover{ background:var(--board-ink); color:var(--board-bg); }
+.eyebrow-tag{ display:table; background:#bfb065; color:#29100c; border:0; border-radius:3px; font-family:var(--mono); font-weight:700; font-size:.98rem; padding:6px 16px; transform:rotate(-1.4deg); margin-bottom:26px; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+.hero h1{ color:var(--board-ink); font-family:var(--serif); font-weight:600; font-size:clamp(2.3rem,5.2vw,3.9rem); line-height:1.05; letter-spacing:-.02em; max-width:21ch; }
+.hero .sub{ color:var(--board-soft); font-size:1.18rem; max-width:58ch; margin-top:22px; }
+.hero-stat-row{ gap:22px; margin-top:46px; }
+.hero-stat{ background:var(--sheet); border:0; border-radius:4px; padding:20px 24px 16px; min-width:150px; box-shadow:var(--shadow); position:relative; --navy:#29100c; --ink:#29100c; --ink-soft:#5c4a43; }
+.hero-stat:nth-child(odd){ transform:rotate(-1.4deg); } .hero-stat:nth-child(even){ transform:rotate(1.1deg); }
+.hero-stat .num{ color:#7a2c33; font-size:1.85rem; line-height:1.1; }
+.hero-stat .lbl{ color:#5c4a43; font-family:var(--mono); font-size:.95rem; }
+.hero-cover{ position:absolute; right:32px; top:-6px; width:190px; height:190px; transform:rotate(4deg); border:7px solid var(--sheet); border-radius:3px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; background-color:var(--a); background-image:radial-gradient(rgba(241,238,229,.16) 1.6px,transparent 1.8px); background-size:18px 18px; }
+.hero-cover::before{ content:""; position:absolute; top:-18px; left:50%; width:92px; height:28px; margin-left:-46px; transform:rotate(-3deg); background:rgba(191,176,101,.9); box-shadow:0 1px 2px rgba(0,0,0,.2); }
+.hero-cover svg{ width:118px; height:118px; filter:drop-shadow(0 4px 0 rgba(41,16,12,.35)); }
+@media (max-width:980px){ .hero-cover{ display:none; } }
+
+/* ---------- SECTIONS ---------- */
+section{ padding:64px 0 22px; border-bottom:0; }
+.kicker{ display:inline-block; background:var(--board-ink); color:var(--board-bg); font-family:var(--mono); font-weight:700; font-size:.95rem; padding:5px 14px; border-radius:3px; transform:rotate(-1.4deg); margin-bottom:16px; }
+.section-head h2{ color:var(--board-ink); font-size:clamp(2rem,4.2vw,3rem); letter-spacing:-.015em; line-height:1.08; }
+.section-head p{ color:var(--board-soft); font-size:1.1rem; }
+
+/* ---------- PAPER CARDS ---------- */
+.card,.chart-card,.test-card,.flow-step,.rec-card,.round-card,.persona-card,.method-card,.seg-card,.force,.stat-card,.tl-item,.embed-card,.photo-card,.viz-frame-card,.tracker-card{
+  --navy:#29100c; --deep-blue:#5a1d22; --blue:#7a2c33; --sky:#bfb065; --ink:#29100c; --ink-soft:#5c4a43; --line:rgba(41,16,12,.2);
+  background:var(--sheet); color:#29100c; border-radius:4px; box-shadow:var(--shadow); position:relative;
+}
+.card,.chart-card,.test-card,.persona-card,.stat-card,.seg-card,.tracker-card{ border-color:rgba(41,16,12,.12); }
+.card::after,.chart-card::after,.test-card::after,.persona-card::after,.stat-card::after,.seg-card::after,.tracker-card::after{
+  content:""; position:absolute; top:-12px; left:50%; width:86px; height:26px; margin-left:-43px; transform:rotate(-2.5deg); background:rgba(191,176,101,.88); box-shadow:0 1px 2px rgba(0,0,0,.2); pointer-events:none; z-index:2; }
+.card:nth-child(even)::after,.chart-card:nth-child(even)::after,.test-card:nth-child(even)::after,.persona-card:nth-child(even)::after,.stat-card:nth-child(even)::after,.seg-card:nth-child(even)::after{ background:rgba(169,192,203,.92); transform:rotate(2.5deg); }
+.rec-card:nth-child(odd),.round-card:nth-child(odd),.persona-card:nth-child(odd),.stat-card:nth-child(odd),.tl-item:nth-child(odd),.test-card:nth-child(odd){ transform:rotate(-.5deg); }
+.rec-card:nth-child(even),.round-card:nth-child(even),.persona-card:nth-child(even),.stat-card:nth-child(even),.tl-item:nth-child(even),.test-card:nth-child(even){ transform:rotate(.4deg); }
+.chart-card h3,.card h3,.test-card h3{ font-family:var(--serif); }
+.badge,.pill,.level,.sample-badge,.tool-pill,.skill-tag,.tracker th,.flow-step .tag,.pval span{ font-family:var(--mono); }
+.badge,.level,.pill,.sample-badge{ border-radius:3px; }
+.callout{ background:#5a1d22; color:#e5e3da; border-radius:4px; box-shadow:var(--shadow); }
+.callout .big{ color:#bfb065; }
+.callout p{ color:#e3d3bc; }
+.flow-arrow{ color:var(--board-soft); }
+.photo-card img{ border-radius:0; }
+.chart-card img{ border:0; border-radius:2px; }
+.tracker th{ border-radius:0; }
+.skill-tag{ background:var(--sheet); color:#29100c; border:1.5px dashed rgba(41,16,12,.45); border-radius:4px; font-weight:700; }
+.btn{ background:#7a2c33; color:#efece2; border-radius:4px; font-family:var(--mono); border:2px solid #efece2; text-decoration:none; }
+.btn:hover{ background:#29100c; }
+.viz-frame-card iframe{ border-radius:2px; }
+
+/* ---------- BACK TO TOP ---------- */
+.to-top{ display:flex; justify-content:flex-end; margin-top:36px; }
+.to-top a{ display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-weight:700; font-size:1rem; padding:10px 20px; border-radius:999px; border:2px solid var(--board-soft); color:var(--board-soft); text-decoration:none; transition:background .15s ease,color .15s ease,transform .15s ease; }
+.to-top a:hover{ background:var(--board-accent); border-color:var(--board-accent); color:var(--board-bg); transform:translateY(-3px); }
+
+/* ---------- FOOTER ---------- */
+footer{ background:#5a1d22; color:#e3d3bc; padding:84px 0 46px; margin-top:56px; clip-path:polygon(0.0% 9px, 4.2% 2px, 8.3% 11px, 12.5% 4px, 16.7% 10px, 20.8% 1px, 25.0% 8px, 29.2% 5px, 33.3% 12px, 37.5% 3px, 41.7% 9px, 45.8% 6px, 50.0% 11px, 54.2% 2px, 58.3% 7px, 62.5% 10px, 66.7% 3px, 70.8% 9px, 75.0% 5px, 79.2% 11px, 83.3% 2px, 87.5% 8px, 91.7% 4px, 95.8% 10px, 100.0% 1px, 100% 100%, 0 100%); font-size:1rem; }
+footer strong{ color:#e5e3da; font-family:var(--serif); font-weight:600; }
+footer .tools{ font-family:var(--mono); }
+.tool-pill{ background:transparent; border:1.5px dashed rgba(229,227,218,.55); color:#e5e3da; border-radius:4px; padding:6px 14px; }
+
+/* ---------- MOBILE ---------- */
+@media (max-width:640px){
+  nav.site-nav .wrap{ padding:8px 16px; gap:6px; }
+  .nav-name{ font-size:2.1rem; }
+  .nav-right{ width:100%; justify-content:space-between; gap:8px; flex-wrap:nowrap; }
+  .nav-links{ overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
+  .nav-links::-webkit-scrollbar{ display:none; }
+  .nav-links a{ white-space:nowrap; padding:6px 10px; font-size:.95rem; }
+  .theme-switch{ flex:none; }
+  .theme-switch button{ padding:5px 10px; font-size:.9rem; }
+  .wrap{ padding:0 20px; }
+  .hero{ padding-top:44px; }
+  .hero-stat{ min-width:0; flex:1 1 130px; }
+}
+
+.ic{ fill:none; stroke:#f1eee5; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+.ic .acc{ fill:var(--ic); } .ic .accs{ stroke:var(--ic); } .ic .dk{ fill:#29100c; } .ic .dot{ fill:#f1eee5; }
+.ic .acc, .ic .dk, .ic .dot{ stroke:#f1eee5; } .ic g.acc, .ic g.dot{ stroke:none; }
+</style>
+</head>
+<body id="top">
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="nav-name" href="index.html">Verine Tirta Hayatma</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">All projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-btn="dark" aria-pressed="true">&#9790; Dark</button>
+        <button type="button" data-theme-btn="light" aria-pressed="false">&#9728; Light</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-cover" style="--a:#46401a;--ic:#a9c0cb" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64"><rect x="4" y="18" width="40" height="28" rx="3"/><path d="M44 27 H54 L60 36 V46 H44 Z"/><rect class="acc" x="10" y="24" width="24" height="11" rx="1"/><path d="M8 18 L10 24 M18 18 L18 24 M28 18 L28 24 M38 18 L36 24"/><circle class="dk" cx="16" cy="48" r="5.5"/><circle class="dk" cx="50" cy="48" r="5.5"/></svg></div>
+    <a class="back-link" href="index.html">← Back to portfolio</a>
+    <div class="eyebrow-tag">Business Plan · BUS 330 Information Management and Analysis</div>
+    <h1>EmeraldEats: a discovery app for Seattle pop-ups</h1>
+    <p class="sub">A full business plan for a mobile platform that helps people find food trucks, pop-up markets, and temporary retail in real time, while giving small vendors a place to be found. Built with a team of four as our final class project.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="num">CMO / COO</div><div class="lbl">my role on the team</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="lbl">revenue streams</div></div>
+      <div class="hero-stat"><div class="num">12 weeks</div><div class="lbl">idea to public launch</div></div>
+      <div class="hero-stat"><div class="num">$10K</div><div class="lbl">startup budget</div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Project Overview</div>
+      <h2>From a messy discovery problem to a complete plan</h2>
+      <p>Pop-up food and retail events are everywhere in Seattle, but finding them means jumping between Instagram, TikTok, and Google Maps. For our information management and analysis class, our team had to design a business that solves a real problem and show how information systems make it work.</p>
+    </div>
+    <div class="about-grid">
+      <div class="card">
+        <h3 style="font-size:1.1rem; margin-bottom:14px;">What we built</h3>
+        <p>We wrote a complete business plan and presented it as a slide deck. It covers the mission and vision, industry and competitor analysis, a SWOT, two customer segments, a go-to-market plan, the information systems behind the app, a management structure, a three-year financial plan, and a 12 week launch timeline.</p>
+        <p>The idea: a mobile app that uses geolocation and AI to show nearby pop-ups, send alerts when something opens close to you, and give vendors a dashboard with visitor analytics. Our tagline was "Made for foodies by foodies."</p>
+        <ul class="fact-list">
+          <li><span>Course</span><span>BUS 330, Information Management and Analysis</span></li>
+          <li><span>Team</span><span>4 students, shared executive roles</span></li>
+          <li><span>My role</span><span>CMO / COO</span></li>
+          <li><span>Deliverables</span><span>Written business plan and slide deck</span></li>
+        </ul>
+      </div>
+      <div class="card" style="background: linear-gradient(160deg, var(--lime-soft), #fbfef0); border:1px dashed var(--emerald);">
+        <h3 style="font-size:1.05rem; color:var(--emerald-dark); margin-bottom:10px;">Why it matters</h3>
+        <p style="color:var(--ink-soft); font-size:0.98rem;">This project connects the pieces a business analyst or marketer needs to work together: who the customer is, how you reach them, what data the system has to capture, and whether the numbers add up. It treats information systems as the product itself, not an afterthought.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="big">Two sides, one platform</div>
+      <p>Consumers get one place to find pop-ups. Vendors get visibility they cannot get alone. Every part of the plan, from marketing to the database design, serves both groups.</p>
+    </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Market Analysis</div>
+      <h2>Two customer groups with one shared pain point</h2>
+      <p>The plan only works if both sides of the marketplace show up, so we defined each group and what motivates them.</p>
+    </div>
+    <div class="two-col">
+      <div class="seg-card">
+        <h3>Consumers</h3>
+        <ul>
+          <li>Ages 18 to 45 in urban Seattle</li>
+          <li>Digitally native and mobile first</li>
+          <li>Check Instagram, Google Maps, and TikTok separately just to find local events</li>
+          <li>Motivated by authentic, time-sensitive food and local experiences</li>
+        </ul>
+      </div>
+      <div class="seg-card">
+        <h3>Vendors and organizers</h3>
+        <ul>
+          <li>Food truck operators, makers, artisans, and cultural event coordinators</li>
+          <li>Solo operators or small teams earning $30K to $150K a year</li>
+          <li>Core pain point is visibility: they show up but cannot reach people who do not already follow them</li>
+          <li>Willing to pay monthly if foot traffic goes up</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-head" style="margin-top:44px; margin-bottom:0;">
+      <h3 style="font-size:1.25rem;">Industry forces at a glance</h3>
+      <p>We used a five forces view to judge whether the industry is worth entering. Our overall read: the environment is favorable.</p>
+    </div>
+    <div class="force-grid">
+      <div class="force"><h4>Competitive rivalry</h4><span class="level mod">Moderate</span></div>
+      <div class="force"><h4>Threat of new entrants</h4><span class="level mod">Moderate</span></div>
+      <div class="force"><h4>Threat of substitutes</h4><span class="level high">High</span></div>
+      <div class="force"><h4>Supplier power (vendors)</h4><span class="level low">Low</span></div>
+      <div class="force"><h4>Buyer power (consumers)</h4><span class="level mod">Moderate</span></div>
+    </div>
+    <div class="rec-grid">
+      <div class="rec-card">
+        <h4>The gap we found</h4>
+        <p>No app is fully dedicated to centralizing food discovery in Seattle. Social platforms are used by vendors, but they were not built for it, so people have to guess hashtags like "food near me" and hope.</p>
+      </div>
+      <div class="rec-card">
+        <h4>The honest risk</h4>
+        <p>Instagram, TikTok, and Google Maps already have huge audiences. Our SWOT named this as the biggest threat: users may not feel the need to switch to a new app.</p>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Marketing Plan</div>
+      <h2>Launch small, learn fast, then expand</h2>
+      <p>As CMO, I focused on how a brand new platform with no users could reach both sides of the market. Our survey of potential users shaped the plan.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">100%</div>
+        <h4>use TikTok to find pop-ups</h4>
+        <p>Of the people we surveyed, every one used TikTok for discovery, which made it our primary channel.</p>
+      </div>
+      <div class="stat-card">
+        <div class="num">71.4%</div>
+        <h4>use Instagram</h4>
+        <p>Instagram became our secondary channel, with reels, stories, and geo-tagged posts aimed at Seattle neighborhoods.</p>
+      </div>
+      <div class="stat-card">
+        <div class="num">57.1%</div>
+        <h4>visit Capitol Hill most</h4>
+        <p>That result made Capitol Hill the first launch neighborhood, followed by the U-District, Fremont, and the Central District.</p>
+      </div>
+    </div>
+    <div class="rec-grid">
+      <div class="rec-card">
+        <h4>Neighborhood by neighborhood rollout</h4>
+        <p>Launch in Capitol Hill, then expand outward until the whole city is covered. A tight area keeps listings accurate and makes the app feel useful from day one.</p>
+      </div>
+      <div class="rec-card">
+        <h4>Recruit vendors before users</h4>
+        <p>Sign 50+ vendors before the public launch, including Seattle Night Market, Pike Place, and University District Farmers Market vendors. Founding vendors get 6 months free and a permanent "Founding Vendor" badge.</p>
+      </div>
+      <div class="rec-card">
+        <h4>Short form video first</h4>
+        <p>Daily TikTok videos showing live pop-up finds, vendor stories, and real time map demos, backed by Instagram and in-app push alerts within each user's chosen radius.</p>
+      </div>
+      <div class="rec-card">
+        <h4>Time ads to demand</h4>
+        <p>Scale paid advertising ahead of summer festivals, Pike Place holiday markets, and fall neighborhood events, when appetite for local experiences peaks.</p>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Operations and Information Systems</div>
+      <h2>The app is only as good as the data behind it</h2>
+      <p>Because this was an information management class, a big part of the plan describes the systems that run the business on cloud infrastructure such as AWS or Google Cloud, so it can scale as vendors and users grow.</p>
+    </div>
+    <div class="rec-grid" style="margin-top:0;">
+      <div class="rec-card" style="border-top-color: var(--emerald);">
+        <h4>Mobile application system</h4>
+        <p>iOS and Android app with geolocation, so users can search for nearby pop-ups and get personalized recommendations.</p>
+      </div>
+      <div class="rec-card" style="border-top-color: var(--emerald);">
+        <h4>Database management system</h4>
+        <p>A cloud database storing vendor profiles, event schedules, and locations, updated in real time.</p>
+      </div>
+      <div class="rec-card" style="border-top-color: var(--emerald);">
+        <h4>Payment processing system</h4>
+        <p>Vendors pay subscription fees through a secure payment service such as PayPal built into the app.</p>
+      </div>
+      <div class="rec-card" style="border-top-color: var(--emerald);">
+        <h4>Data analytics system</h4>
+        <p>Anonymized data on consumer behavior and event attendance that improves marketing and can give insights to event organizers and city planners.</p>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Financial Plan</div>
+      <h2>A $10,000 launch with four ways to earn</h2>
+      <p>Revenue comes from vendor subscriptions at an estimated $15 per month, premium listings, in-app advertising, and data insights sold to event organizers and planners. The plan assumes venture capital funding once the platform shows early traction.</p>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>Startup costs</h3>
+        <p class="note">Total startup cost is $10,000, with the largest share going to app development tools.</p>
+        <div class="chart-box"><canvas id="costChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Three year projection</h3>
+        <p class="note">Revenue is vendors times $15 per month. Net profit turns strongly positive by year 2.</p>
+        <div class="chart-box"><canvas id="projChart"></canvas></div>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="big">Year 1: 300 vendors</div>
+      <p>At $15 a month, 300 vendors bring in $54,000 in year 1. The plan grows to 800 vendors in year 2 and 1,500 in year 3, reaching $270,000 in revenue and $120,000 in net profit.</p>
+    </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Growth Areas</div>
+      <h2>Seasonality and the long game</h2>
+      <p>We estimated when demand would peak through the year and projected how many users the platform could reach over five fiscal years.</p>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>Potential growth by season</h3>
+        <p class="note">Summer is the biggest opportunity at 125%, which is why ad spend is timed to festival season.</p>
+        <div class="chart-box"><canvas id="seasonChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Projected users</h3>
+        <p class="note">Growth is slow while we build trust in Seattle, then accelerates as we expand to new cities.</p>
+        <div class="chart-box"><canvas id="userChart"></canvas></div>
+      </div>
+    </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Timeline and Milestones</div>
+      <h2>Twelve weeks from idea to public launch</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><span class="wk">Week 1</span><h4>Business setup</h4><p>Finalize the idea and mission, assign roles, register the name, secure a domain.</p></div>
+      <div class="tl-item"><span class="wk">Week 2</span><h4>Market research</h4><p>Research pop-ups and food trucks, survey vendors and users, pick target neighborhoods.</p></div>
+      <div class="tl-item"><span class="wk">Week 3</span><h4>App planning</h4><p>Design app features and layout, plan the database and geolocation.</p></div>
+      <div class="tl-item"><span class="wk">Week 4</span><h4>Begin development</h4><p>Start building the app with vendor listings and map features.</p></div>
+      <div class="tl-item"><span class="wk">Week 5</span><h4>Vendor recruitment</h4><p>Contact food trucks and vendors and invite founding members.</p></div>
+      <div class="tl-item"><span class="wk">Week 6</span><h4>Marketing setup</h4><p>Create the website and social accounts and start promoting online.</p></div>
+      <div class="tl-item"><span class="wk">Week 7</span><h4>App testing</h4><p>Test for bugs and usability and gather early user feedback.</p></div>
+      <div class="tl-item"><span class="wk">Week 8</span><h4>Improve platform</h4><p>Fix issues and improve the design and vendor dashboard.</p></div>
+      <div class="tl-item"><span class="wk">Week 9</span><h4>Soft launch</h4><p>Beta launch in Capitol Hill with vendors posting events in real time.</p></div>
+      <div class="tl-item"><span class="wk">Week 10</span><h4>Marketing push</h4><p>Increase TikTok and Instagram ads and partner with local events.</p></div>
+      <div class="tl-item"><span class="wk">Week 11</span><h4>Analyze performance</h4><p>Review activity and vendor feedback, then adjust strategy and features.</p></div>
+      <div class="tl-item"><span class="wk">Week 12</span><h4>Official launch</h4><p>Release publicly in Seattle and keep growing the vendor network.</p></div>
+    </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Skills Applied</div>
+      <h2>What this project draws on</h2>
+    </div>
+    <div class="tag-row">
+      <span class="skill-tag">Business Planning</span>
+      <span class="skill-tag">Market Research</span>
+      <span class="skill-tag">Go-to-Market Strategy</span>
+      <span class="skill-tag">Competitive Analysis</span>
+      <span class="skill-tag">SWOT and Five Forces</span>
+      <span class="skill-tag">Financial Projections</span>
+      <span class="skill-tag">Information Systems Design</span>
+      <span class="skill-tag">Digital Marketing</span>
+      <span class="skill-tag">Team Collaboration</span>
+      <span class="skill-tag">Presenting</span>
+    </div>
+    <div class="to-top"><a href="#top">&uarr; Back to top</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>EmeraldEats Business Plan</strong></div>
+    <div class="tools">BUS 330 · Business Planning · Information Systems</div>
+  </div>
+</footer>
+
+<script>
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.color = '#5c4a43';
+  const fontBase = { family: "'DM Sans', sans-serif", size: 13 };
+  const money = v => '$' + v.toLocaleString();
+
+  new Chart(document.getElementById('costChart'), {
+    type: 'bar',
+    data: {
+      labels: ['App dev tools', 'Cloud hosting', 'Website and domain', 'Marketing and ads', 'Legal and licensing', 'Branding and design', 'Contingency'],
+      datasets: [{ data: [3000, 1200, 800, 2000, 1000, 1000, 1000], backgroundColor: '#7a2c33', borderRadius: 6 }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => money(c.parsed.x) } } },
+      scales: {
+        x: { grid: { color: 'rgba(41,16,12,0.10)' }, ticks: { font: fontBase, callback: money } },
+        y: { grid: { display: false }, ticks: { font: fontBase } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('projChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Year 1', 'Year 2', 'Year 3'],
+      datasets: [
+        { label: 'Revenue', data: [54000, 144000, 270000], backgroundColor: '#7a2c33', borderRadius: 6 },
+        { label: 'Expenses', data: [45000, 85000, 150000], backgroundColor: '#c98b92', borderRadius: 6 },
+        { label: 'Net profit', data: [9000, 59000, 120000], backgroundColor: '#bfb065', borderRadius: 6 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: fontBase, boxWidth: 12 } }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + money(c.parsed.y) } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: fontBase } },
+        y: { grid: { color: 'rgba(41,16,12,0.10)' }, ticks: { font: fontBase, callback: v => '$' + (v / 1000) + 'K' } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('seasonChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Winter', 'Spring', 'Summer', 'Fall'],
+      datasets: [{ data: [28, 71.2, 125, 48], backgroundColor: ['#dcb0b5', '#a0525a', '#5a1d22', '#c98b92'], borderRadius: 6 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y + '%' } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: fontBase } },
+        y: { grid: { color: 'rgba(41,16,12,0.10)' }, ticks: { font: fontBase, callback: v => v + '%' } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('userChart'), {
+    type: 'line',
+    data: {
+      labels: ['FY27', 'FY28', 'FY29', 'FY30', 'FY31'],
+      datasets: [{ data: [25000, 42000, 71000, 120000, 400000], borderColor: '#7a2c33', backgroundColor: 'rgba(191,176,101,0.35)', fill: true, tension: 0.25, pointRadius: 5, pointBackgroundColor: '#7a2c33' }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y.toLocaleString() + ' users' } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: fontBase } },
+        y: { grid: { color: 'rgba(41,16,12,0.10)' }, ticks: { font: fontBase, callback: v => (v / 1000) + 'K' } }
+      }
+    }
+  });
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('[data-theme-btn]');
+  function paint(){ var m=root.getAttribute('data-theme'); btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme-btn')===m ? 'true':'false'); }); }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ var m=b.getAttribute('data-theme-btn'); root.setAttribute('data-theme',m); try{localStorage.setItem('theme',m)}catch(e){} paint(); }); });
+  paint();
+})();
+</script>
+</body>
+</html>
